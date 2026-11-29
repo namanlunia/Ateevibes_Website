@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { motion } from 'framer-motion';
 import {
   User,
@@ -13,7 +13,6 @@ import { useAuthStore } from '../store/authStore';
 import { useOrdersStore } from '../store/ordersStore';
 import { useWishlistStore } from '../store/wishlistStore';
 import { useUIStore } from '../store/uiStore';
-import { siteConfig } from '../config/site';
 
 export const AccountPage: React.FC = () => {
   const navigate = useNavigate();
@@ -77,9 +76,14 @@ export const AccountPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`My Account | ${siteConfig.name}`}</title>
-      </Helmet>
+      {!isSubRoute && (
+        <Seo
+          title="My Account"
+          description="Manage your Ateevibes profile, orders, and saved delivery addresses."
+          path="/account"
+          noindex
+        />
+      )}
 
       <div className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Top Header */}

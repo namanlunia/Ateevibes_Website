@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Seo } from '../components/seo/Seo';
 import {
   HelpCircle,
   Search,
@@ -120,16 +120,15 @@ export const FAQPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Frequently Asked Questions | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Find answers to common questions about Ateevibes t-shirts, shipping times, sizing charts, fabric care, and our returns and size exchange policy."
-        />
+      <Seo
+        title="Frequently Asked Questions"
+        description="Find answers to common questions about Ateevibes t-shirts, shipping times, sizing charts, fabric care, and our returns and size exchange policy."
+        path="/faq"
+      >
         <script type="application/ld+json">
           {JSON.stringify(faqJsonLd)}
         </script>
-      </Helmet>
+      </Seo>
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12">
         {/* Header & Search */}

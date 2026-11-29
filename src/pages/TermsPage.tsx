@@ -1,8 +1,7 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { FileText } from 'lucide-react';
-import { siteConfig } from '../config/site';
+import { Seo } from '../components/seo/Seo';
 import {
   POLICY_LEGAL_NOTE,
   POLICY_CONSTANTS,
@@ -12,13 +11,11 @@ import { formatPrice } from '../lib/format';
 export const TermsPage: React.FC = () => {
   return (
     <>
-      <Helmet>
-        <title>{`Terms & Conditions | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Terms and conditions governing the purchase of products and use of the Ateevibes e-commerce platform."
-        />
-      </Helmet>
+      <Seo
+        title="Terms & Conditions"
+        description="Terms and conditions governing the purchase of products and use of the Ateevibes e-commerce platform."
+        path="/terms"
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12">
         <div className="text-center space-y-3">

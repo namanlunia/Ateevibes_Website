@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { Heart, ShoppingBag, Trash2, Share2, ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { useWishlistStore } from '../store/wishlistStore';
@@ -9,7 +9,6 @@ import { useCartStore } from '../store/cartStore';
 import { useUIStore } from '../store/uiStore';
 import { formatPrice } from '../lib/format';
 import { getProductSrcSet, PRODUCT_IMAGE_SIZES } from '../lib/images';
-import { siteConfig } from '../config/site';
 
 export const WishlistPage: React.FC = () => {
   const rawItems = useWishlistStore((state) => state.items);
@@ -59,9 +58,12 @@ export const WishlistPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`My Wishlist (${items.length}) | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="My Wishlist"
+        description="View and manage your curated Ateevibes wishlist styles."
+        path="/wishlist"
+        noindex
+      />
 
       <div className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Header */}

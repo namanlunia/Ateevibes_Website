@@ -1,6 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Seo } from '../components/seo/Seo';
 import {
   Truck,
   Clock,
@@ -20,13 +20,11 @@ export const ShippingReturnsPage: React.FC = () => {
   const policySections = getPolicySections();
   return (
     <>
-      <Helmet>
-        <title>{`Shipping, Returns & Exchanges | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Learn about Ateevibes order fulfillment, express domestic shipping timelines, free delivery threshold above ₹1,499, and our authoritative returns and size-exchange policies."
-        />
-      </Helmet>
+      <Seo
+        title="Shipping, Returns & Exchanges"
+        description="Learn about Ateevibes order fulfillment, express domestic shipping timelines, free delivery threshold above ₹1,499, and our authoritative returns and size-exchange policies."
+        path="/shipping-returns"
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-16">
         {/* Page Header */}

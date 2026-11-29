@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Sparkles,
@@ -23,7 +23,6 @@ import { getVariantHex } from '../data/colours';
 import { formatPrice } from '../lib/format';
 import { getProductSrcSet, PRODUCT_IMAGE_SIZES } from '../lib/images';
 import { cn } from '../lib/utils';
-import { siteConfig } from '../config/site';
 import { PRODUCTS } from '../data/products';
 import { resolveFeaturedSlides } from '../data/featuredShowcase';
 import { useFeaturedShowcase } from '../hooks/useFeaturedShowcase';
@@ -446,13 +445,11 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`${siteConfig.name} | Modern Luxury Menswear • Feel the Vibes`}</title>
-        <meta
-          name="description"
-          content="Ateevibes crafts modern textured knits, China jacquard weaves, and artistic printed t-shirts for contemporary Indian men. Free shipping on orders over ₹1,499."
-        />
-      </Helmet>
+      <Seo
+        title="Ateevibes | Modern Luxury Menswear • Feel the Vibes"
+        description="Ateevibes crafts modern textured knits, China jacquard weaves, and artistic printed t-shirts for contemporary Indian men. Free shipping on orders over ₹1,499."
+        path="/"
+      />
 
       <div className="overflow-hidden">
         {/* ======================================================== */}

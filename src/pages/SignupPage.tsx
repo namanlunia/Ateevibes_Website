@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { Eye, EyeOff, Lock, Mail, User, Phone, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
-import { siteConfig } from '../config/site';
 
 export const SignupPage: React.FC = () => {
   const navigate = useNavigate();
@@ -62,9 +61,12 @@ export const SignupPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Sign Up | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="Sign Up"
+        description="Create an Ateevibes account for effortless order tracking and faster checkout."
+        path="/signup"
+        noindex
+      />
 
       <div className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-md mx-auto w-full">
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-sandstone shadow-luxury space-y-6">

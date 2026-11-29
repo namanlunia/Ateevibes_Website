@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { productService } from '../services/productService';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import {
   ShieldCheck,
   CreditCard,
@@ -39,7 +39,6 @@ import { Order, PaymentMethod, Address } from '../types';
 import { api, ApiError } from '../services/apiClient';
 import { API_ROUTES } from '../config/contract';
 import { normalizeServerOrder } from '../services/orderMapper';
-import { siteConfig } from '../config/site';
 import { commerceConfig } from '../config/commerce';
 
 const CHECKOUT_SESSION_KEY = 'atv:v1:checkout_form';
@@ -431,9 +430,12 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Checkout | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="Checkout"
+        description="Complete your Ateevibes apparel order with secure UPI, Card, or Cash on Delivery checkout."
+        path="/checkout"
+        noindex
+      />
 
       {/* Simulated Payment Processing Screen */}
       <AnimatePresence>

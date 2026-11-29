@@ -1,5 +1,39 @@
 import { siteConfig, activeSocials } from '../config/site';
+import { getResponsiveVariants } from './images';
 import { Product } from '../types';
+
+export function resolveCanonicalUrl(routePath: string): string {
+  const pathOnly = (routePath || '/').split(/[?#]/)[0] || '/';
+  const normalizedPath = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
+  if (normalizedPath === '/') {
+    return `${siteConfig.url}/`;
+  }
+  return `${siteConfig.url}${normalizedPath.replace(/\/+$/, '')}`;
+}
+
+export function resolveSocialImage(imagePath?: string | null): string {
+  const fallback = `${siteConfig.url}${siteConfig.ogImage}`;
+  if (!imagePath || typeof imagePath !== 'string') {
+    return fallback;
+  }
+
+  const trimmed = imagePath.trim();
+  if (!trimmed || /\.svg(?:$|\?)/i.test(trimmed)) {
+    return fallback;
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const preferredPath = getResponsiveVariants(normalized)?.w1200 || normalized;
+  if (/\.svg(?:$|\?)/i.test(preferredPath)) {
+    return fallback;
+  }
+
+  return `${siteConfig.url}${preferredPath}`;
+}
 
 export function generateProductJsonLd(product: Product) {
   return {

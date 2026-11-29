@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { Search, ArrowRight, Home, Sparkles } from 'lucide-react';
-import { siteConfig } from '../config/site';
 
 export const NotFoundPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -17,9 +16,12 @@ export const NotFoundPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`404 - Page Not Found | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="404 - Page Not Found"
+        description="The requested page could not be found on Ateevibes."
+        path="/404"
+        noindex
+      />
 
       <div className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto text-center space-y-8">
         <div className="relative inline-block">

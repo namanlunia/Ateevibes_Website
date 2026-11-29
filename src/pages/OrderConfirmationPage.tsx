@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import confetti from 'canvas-confetti';
 import {
   Truck,
@@ -13,7 +13,6 @@ import {
 import { useOrdersStore } from '../store/ordersStore';
 import { Order } from '../types';
 import { formatPrice } from '../lib/format';
-import { siteConfig } from '../config/site';
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
@@ -45,39 +44,52 @@ export const OrderConfirmationPage: React.FC = () => {
     }
   }, [orderId, getOrderById, shouldReduceMotion]);
 
+  const pageSeo = (
+    <Seo
+      title="Order Confirmed"
+      description="View your Ateevibes order confirmation summary and tracking steps."
+      path="/order-confirmation"
+      noindex
+    />
+  );
+
   if (isLoading) {
     return (
-      <div className="py-24 text-center">
-        <p className="text-sm text-graphite/70 font-sans">Retrieving order details...</p>
-      </div>
+      <>
+        {pageSeo}
+        <div className="py-24 text-center">
+          <p className="text-sm text-graphite/70 font-sans">Retrieving order details...</p>
+        </div>
+      </>
     );
   }
 
   if (!order) {
     return (
-      <div className="py-24 px-4 max-w-lg mx-auto text-center space-y-5">
-        <div className="w-16 h-16 mx-auto rounded-full bg-red-500/10 flex items-center justify-center text-red-600">
-          <AlertCircle className="w-8 h-8" />
+      <>
+        {pageSeo}
+        <div className="py-24 px-4 max-w-lg mx-auto text-center space-y-5">
+          <div className="w-16 h-16 mx-auto rounded-full bg-red-500/10 flex items-center justify-center text-red-600">
+            <AlertCircle className="w-8 h-8" />
+          </div>
+          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian tracking-tight">
+            Order Not Found
+          </h2>
+          <p className="text-xs sm:text-sm text-graphite/70 leading-relaxed">
+            We could not locate an order matching ID "{orderId}". Please check your tracking link or contact our concierge.
+          </p>
+          <Link to="/" className="btn-primary px-7 py-3 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-luxury">
+            <span>Return Home</span>
+            <ArrowRight className="w-4 h-4 text-gold" />
+          </Link>
         </div>
-        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian tracking-tight">
-          Order Not Found
-        </h2>
-        <p className="text-xs sm:text-sm text-graphite/70 leading-relaxed">
-          We could not locate an order matching ID "{orderId}". Please check your tracking link or contact our concierge.
-        </p>
-        <Link to="/" className="btn-primary px-7 py-3 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-luxury">
-          <span>Return Home</span>
-          <ArrowRight className="w-4 h-4 text-gold" />
-        </Link>
-      </div>
+      </>
     );
   }
 
   return (
     <>
-      <Helmet>
-        <title>{`Order Confirmed (${order.id}) | ${siteConfig.name}`}</title>
-      </Helmet>
+      {pageSeo}
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full space-y-8">
         {/* Animated Checkmark and Header */}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useSearchParams, Navigate } from 'react-router-dom';
+import { useParams, Link, useSearchParams, Navigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import {
   SlidersHorizontal,
   LayoutGrid,
@@ -20,7 +20,6 @@ import { QuickViewModal } from '../components/product/QuickViewModal';
 import { useFilters } from '../hooks/useFilters';
 import { CATEGORIES, QUICK_COLLECTIONS, Category } from '../data/categories';
 import { productService } from '../services/productService';
-import { siteConfig } from '../config/site';
 import { PRODUCTS } from '../data/products';
 
 export const ShopPage: React.FC = () => {
@@ -31,6 +30,7 @@ export const ShopPage: React.FC = () => {
   }>();
 
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const [gridColumns, setGridColumns] = useState<2 | 3 | 4>(3);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(12);
@@ -100,12 +100,26 @@ export const ShopPage: React.FC = () => {
     return <Navigate to="/shop" replace />;
   }
 
+  const isSearchView = location.pathname === '/search' || Boolean(filters.search);
+  const canonicalPath = isSearchView
+    ? '/search'
+    : currentCollection
+    ? `/collections/${currentCollection.slug}`
+    : currentCategory && currentSub
+    ? `/shop/${currentCategory.slug}/${currentSub.slug}`
+    : currentCategory
+    ? `/shop/${currentCategory.slug}`
+    : '/shop';
+
   return (
     <>
-      <Helmet>
-        <title>{`${pageTitle} | ${siteConfig.name}`}</title>
-        <meta name="description" content={pageDescription} />
-      </Helmet>
+      <Seo
+        title={pageTitle}
+        description={pageDescription}
+        path={canonicalPath}
+        image={currentCategory?.image}
+        noindex={isSearchView}
+      />
 
       <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Breadcrumb */}

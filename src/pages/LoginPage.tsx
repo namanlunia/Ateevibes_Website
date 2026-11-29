@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { Eye, EyeOff, Lock, Mail, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
-import { siteConfig } from '../config/site';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -41,9 +40,12 @@ export const LoginPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Login | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="Login"
+        description="Sign in to your Ateevibes account to track orders and manage saved addresses."
+        path="/login"
+        noindex
+      />
 
       <div className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-md mx-auto w-full">
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-sandstone shadow-luxury space-y-6">

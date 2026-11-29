@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import {
   Trash2,
   ArrowRight,
@@ -13,7 +13,6 @@ import { useCartStore } from '../store/cartStore';
 import { useUIStore } from '../store/uiStore';
 import { formatPrice } from '../lib/format';
 import { PRODUCTS } from '../data/products';
-import { siteConfig } from '../config/site';
 import { ProductCard } from '../components/product/ProductCard';
 
 export const CartPage: React.FC = () => {
@@ -85,9 +84,12 @@ export const CartPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Shopping Bag (${items.length}) | ${siteConfig.name}`}</title>
-      </Helmet>
+      <Seo
+        title="Shopping Bag"
+        description="Review your Ateevibes shopping bag items, apply promo codes, and proceed to checkout."
+        path="/cart"
+        noindex
+      />
 
       <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <h1 className="font-display text-3xl sm:text-4xl font-normal text-obsidian mb-2">

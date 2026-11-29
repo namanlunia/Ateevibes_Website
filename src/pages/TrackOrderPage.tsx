@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Truck,
@@ -150,13 +150,12 @@ export const TrackOrderPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Track Your Order | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Live tracking for your Ateevibes apparel order. Enter your order reference ID to see real-time updates."
-        />
-      </Helmet>
+      <Seo
+        title="Track Your Order"
+        description="Live tracking for your Ateevibes apparel order. Check your shipment progress and delivery updates."
+        path="/track-order"
+        noindex
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
         {/* Page Header */}

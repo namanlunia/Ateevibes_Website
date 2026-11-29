@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Seo } from '../components/seo/Seo';
 import {
   MapPin,
   Plus,
@@ -122,7 +123,14 @@ export const AccountAddressesPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <>
+      <Seo
+        title="Saved Addresses"
+        description="Manage your saved delivery addresses for Ateevibes checkout."
+        path="/account/addresses"
+        noindex
+      />
+      <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian tracking-tight">Saved Addresses</h2>
@@ -419,6 +427,7 @@ export const AccountAddressesPage: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </>
   );
 };

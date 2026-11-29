@@ -1,18 +1,15 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ShieldCheck } from 'lucide-react';
-import { siteConfig } from '../config/site';
+import { Seo } from '../components/seo/Seo';
 
 export const PrivacyPage: React.FC = () => {
   return (
     <>
-      <Helmet>
-        <title>{`Privacy Policy | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Ateevibes privacy policy outlining how customer personal data, order information, and payment safety are handled with strict security standards."
-        />
-      </Helmet>
+      <Seo
+        title="Privacy Policy"
+        description="Ateevibes privacy policy outlining how customer personal data, order information, and payment safety are handled with strict security standards."
+        path="/privacy"
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12">
         <div className="text-center space-y-3">

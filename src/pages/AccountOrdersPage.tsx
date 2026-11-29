@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Seo } from '../components/seo/Seo';
 import {
   Package,
   ArrowRight,
@@ -109,7 +110,14 @@ export const AccountOrdersPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <>
+      <Seo
+        title="Order History"
+        description="View your Ateevibes order history, shipment status, and itemized receipts."
+        path="/account/orders"
+        noindex
+      />
+      <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian tracking-tight">Order History</h2>
@@ -295,6 +303,7 @@ export const AccountOrdersPage: React.FC = () => {
           })}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 };

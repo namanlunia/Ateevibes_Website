@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import {
   Sparkles,
   ArrowRight,
@@ -9,18 +9,15 @@ import {
   ShieldCheck,
   Check,
 } from 'lucide-react';
-import { siteConfig } from '../config/site';
 
 export const AboutPage: React.FC = () => {
   return (
     <>
-      <Helmet>
-        <title>{`About Us • Feel The Vibes | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Learn about Ateevibes — premium quality t-shirts engineered with dimensional knits, all-day comfort, and our signature Same Print, Different Vibes concept."
-        />
-      </Helmet>
+      <Seo
+        title="About Us • Feel The Vibes"
+        description="Learn about Ateevibes — premium quality t-shirts engineered with dimensional knits, all-day comfort, and our signature Same Print, Different Vibes concept."
+        path="/about"
+      />
 
       <div className="py-12 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-16 sm:space-y-24">
         {/* Hero Section */}

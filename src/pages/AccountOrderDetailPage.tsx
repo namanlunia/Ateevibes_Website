@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Seo } from '../components/seo/Seo';
 import {
   ArrowLeft,
   Truck,
@@ -46,27 +47,42 @@ export const AccountOrderDetailPage: React.FC = () => {
     });
   }, [id, getOrderById]);
 
+  const pageSeo = (
+    <Seo
+      title="Order Details"
+      description="View your Ateevibes order summary, shipment timeline, and invoice."
+      path="/account/orders"
+      noindex
+    />
+  );
+
   if (loading) {
     return (
-      <div className="py-20 text-center space-y-3">
-        <div className="w-8 h-8 border-2 border-accent-700 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs text-ink-600">Retrieving order details...</p>
-      </div>
+      <>
+        {pageSeo}
+        <div className="py-20 text-center space-y-3">
+          <div className="w-8 h-8 border-2 border-accent-700 border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs text-ink-600">Retrieving order details...</p>
+        </div>
+      </>
     );
   }
 
   if (!order) {
     return (
-      <div className="bg-surface-tint rounded-3xl p-10 border border-border text-center space-y-4 max-w-lg mx-auto">
-        <AlertCircle className="w-10 h-10 text-status-error mx-auto" />
-        <h3 className="font-display text-xl font-bold text-ink-900">Order Not Found</h3>
-        <p className="text-xs sm:text-sm text-ink-600">
-          We couldn&apos;t find an order matching reference <span className="font-mono font-bold text-ink-900">{id}</span>.
-        </p>
-        <Link to="/account/orders" className="btn-primary px-5 py-2 text-xs font-bold inline-block">
-          Return to Orders
-        </Link>
-      </div>
+      <>
+        {pageSeo}
+        <div className="bg-surface-tint rounded-3xl p-10 border border-border text-center space-y-4 max-w-lg mx-auto">
+          <AlertCircle className="w-10 h-10 text-status-error mx-auto" />
+          <h3 className="font-display text-xl font-bold text-ink-900">Order Not Found</h3>
+          <p className="text-xs sm:text-sm text-ink-600">
+            We couldn&apos;t find an order matching reference <span className="font-mono font-bold text-ink-900">{id}</span>.
+          </p>
+          <Link to="/account/orders" className="btn-primary px-5 py-2 text-xs font-bold inline-block">
+            Return to Orders
+          </Link>
+        </div>
+      </>
     );
   }
 
@@ -100,7 +116,9 @@ export const AccountOrderDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 print:p-0 print:space-y-4">
+    <>
+      {pageSeo}
+      <div className="space-y-8 print:p-0 print:space-y-4">
       {/* Top back navigation */}
       <div className="flex items-center justify-between print:hidden">
         <Link
@@ -377,6 +395,7 @@ export const AccountOrderDetailPage: React.FC = () => {
           </Link>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };

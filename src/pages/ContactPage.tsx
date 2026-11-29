@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Seo } from '../components/seo/Seo';
 import { motion } from 'framer-motion';
 import {
   Mail,
@@ -101,13 +101,11 @@ export const ContactPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Contact Us • Customer Care | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Get in touch with the Ateevibes concierge team for order help, sizing guidance, and product questions."
-        />
-      </Helmet>
+      <Seo
+        title="Contact Us • Customer Care"
+        description="Get in touch with the Ateevibes concierge team for order help, sizing guidance, and product questions."
+        path="/contact"
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
         {/* Page Header */}

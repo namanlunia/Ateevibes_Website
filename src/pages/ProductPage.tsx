@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate, Navigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { Seo } from '../components/seo/Seo';
 import {
   Heart,
   Share2,
@@ -42,7 +42,6 @@ import { ProductLightbox } from '../components/product/ProductLightbox';
 import { ReviewModal } from '../components/product/ReviewModal';
 import { StickyMobileBar } from '../components/product/StickyMobileBar';
 import { NotFoundPage } from './NotFoundPage';
-import { siteConfig } from '../config/site';
 import { commerceConfig } from '../config/commerce';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
@@ -304,19 +303,13 @@ export const ProductPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`${product.name} | ${siteConfig.name}`}</title>
-        <meta name="description" content={product.description} />
-        <link rel="canonical" href={`${siteConfig.url}/product/${product.slug}`} />
-        <meta property="og:type" content="product" />
-        <meta property="og:url" content={`${siteConfig.url}/product/${product.slug}`} />
-        <meta property="og:title" content={`${product.name} | ${siteConfig.name}`} />
-        <meta property="og:description" content={product.description} />
-        <meta property="og:image" content={selectedVariant.images[0] || '/brand/tshirt-silhouette.svg'} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${product.name} | ${siteConfig.name}`} />
-        <meta name="twitter:description" content={product.description} />
-        <meta name="twitter:image" content={selectedVariant.images[0] || '/brand/tshirt-silhouette.svg'} />
+      <Seo
+        title={product.name}
+        description={product.description}
+        path={`/product/${product.slug}`}
+        image={selectedVariant.images[0]}
+        type="product"
+      >
         <script type="application/ld+json">
           {JSON.stringify(generateProductJsonLd(product))}
         </script>
@@ -330,7 +323,7 @@ export const ProductPage: React.FC = () => {
             ])
           )}
         </script>
-      </Helmet>
+      </Seo>
 
       <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Breadcrumb */}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Seo } from '../components/seo/Seo';
 import {
   Ruler,
   CheckCircle2,
@@ -16,13 +16,11 @@ export const SizeGuidePage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`Size Guide & Fit Chart | ${siteConfig.name}`}</title>
-        <meta
-          name="description"
-          content="Find your perfect fit with our comprehensive men's t-shirt size chart in inches and centimeters. Tips on chest, length, and shoulder measurements."
-        />
-      </Helmet>
+      <Seo
+        title="Size Guide & Fit Chart"
+        description="Find your perfect fit with our comprehensive men's t-shirt size chart in inches and centimeters. Tips on chest, length, and shoulder measurements."
+        path="/size-guide"
+      />
 
       <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-16">
         {/* Header */}
