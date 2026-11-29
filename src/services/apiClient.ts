@@ -17,7 +17,21 @@ export function resolveApiBaseUrl(rawUrl: string | undefined, isProd: boolean): 
   return (trimmed || "http://localhost:3000/api/v1").replace(/\/$/, "");
 }
 
-const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL, import.meta.env.PROD);
+export function createApiConfig(rawUrl: string | undefined, isProd: boolean) {
+  try {
+    return { baseUrl: resolveApiBaseUrl(rawUrl, isProd), configError: null };
+  } catch (error) {
+    return {
+      baseUrl: "",
+      configError: error instanceof Error ? error : new Error(String(error)),
+    };
+  }
+}
+
+const { baseUrl: API_BASE_URL, configError: API_CONFIG_ERROR } = createApiConfig(
+  import.meta.env.VITE_API_BASE_URL,
+  import.meta.env.PROD,
+);
 const AUTH_TOKEN_KEY = "atv:v1:auth_token";
 const REFRESH_TOKEN_KEY = "atv:v1:refresh_token";
 
@@ -89,6 +103,9 @@ async function apiRequest<T = any>(
   options: RequestInit = {},
   isRetry = false,
 ): Promise<T> {
+  if (API_CONFIG_ERROR) {
+    throw new ApiError(0, API_CONFIG_ERROR.message);
+  }
   const url = `${API_BASE_URL}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
 
   const headers: Record<string, string> = {
