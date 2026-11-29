@@ -110,8 +110,32 @@ export const CheckoutPage: React.FC = () => {
   const [networkUnreachableError, setNetworkUnreachableError] = useState<string | null>(null);
   const isOfflineCatalog = useUIStore((state) => state.isOfflineCatalog);
   const [termsAccepted, setTermsAccepted] = useState(true);
-  const isPlacingOrderRef = useRef(false);
   const focusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const idempotencyKeyRef = useRef<string>(
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random()}`,
+  );
+
+  const checkoutInputSignature = JSON.stringify({
+    items: items.map((i) => ({
+      productId: i.productId || i.product?.id || '',
+      variantId: i.variantId || i.variant?.id || '',
+      size: i.size || 'M',
+      quantity: i.qty || 1,
+    })),
+    promoCode: promoCode || '',
+    paymentMethod,
+    isExpress,
+    addressData,
+  });
+
+  useEffect(() => {
+    idempotencyKeyRef.current =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`;
+  }, [checkoutInputSignature]);
 
   useEffect(() => {
     return () => {
@@ -119,12 +143,12 @@ export const CheckoutPage: React.FC = () => {
     };
   }, []);
 
-  // Redirect if cart is empty (unless an order was just placed)
+  // Redirect if cart is empty while not actively completing checkout
   useEffect(() => {
-    if (items.length === 0 && !isPlacingOrderRef.current) {
+    if (items.length === 0 && !isProcessing) {
       navigate('/cart', { replace: true });
     }
-  }, [items, navigate]);
+  }, [items, isProcessing, navigate]);
 
   // Save address state in sessionStorage
   useEffect(() => {
@@ -286,7 +310,10 @@ export const CheckoutPage: React.FC = () => {
     };
 
     try {
-      const serverOrder = await api.post<any>(API_ROUTES.checkout.createOrder, payload);
+      const idempotencyKey = idempotencyKeyRef.current;
+      const serverOrder = await api.post<any>(API_ROUTES.checkout.createOrder, payload, {
+        headers: { 'Idempotency-Key': idempotencyKey },
+      });
       if (serverOrder?.orderToken && serverOrder?.id) {
         orderService.saveOrderToken(serverOrder.id, serverOrder.orderToken);
       }
@@ -310,12 +337,16 @@ export const CheckoutPage: React.FC = () => {
           if (!gatewayOrderId) {
             throw new Error('Payment gateway order identifier was missing.');
           }
-          const verifyRes = await api.post<any>(API_ROUTES.payments.verify, {
-            orderId: serverOrder.id,
-            razorpayOrderId: gatewayOrderId,
-            razorpayPaymentId: `demo_pay_${Date.now()}`,
-            razorpaySignature: 'demo_verified',
-          });
+          const verifyRes = await api.post<any>(
+            API_ROUTES.payments.verify,
+            {
+              orderId: serverOrder.id,
+              razorpayOrderId: gatewayOrderId,
+              razorpayPaymentId: `demo_pay_${Date.now()}`,
+              razorpaySignature: 'demo_verified',
+            },
+            { headers: { 'Idempotency-Key': idempotencyKey } },
+          );
           serverOrder.paymentStatus = resolvePaymentOutcome(payRes, verifyRes);
         } else if (payRes?.gatewayOrderId) {
           await new Promise((r) => setTimeout(r, 1000));
@@ -332,14 +363,17 @@ export const CheckoutPage: React.FC = () => {
       if ((serverOrder as any)?.orderToken) {
         orderService.saveOrderToken(finalOrder.id, (serverOrder as any).orderToken);
       }
-      isPlacingOrderRef.current = true;
       await addOrder(finalOrder);
 
       productService.decrementStock(items);
-      clearCart();
       sessionStorage.removeItem(CHECKOUT_SESSION_KEY);
+      idempotencyKeyRef.current =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random()}`;
+      navigate(`/order-confirmation/${finalOrder.id}`, { replace: true });
+      clearCart();
       setIsProcessing(false);
-      navigate(`/order-confirmation/${finalOrder.id}`);
     } catch (err: any) {
       if (err instanceof ApiError) {
         if (err.status === 400 || err.status === 409) {
@@ -402,13 +436,12 @@ export const CheckoutPage: React.FC = () => {
               estimatedDeliveryDate: formatDate(deliveryDate),
             };
 
-            isPlacingOrderRef.current = true;
             await addOrder(offlineOrder);
             productService.decrementStock(items);
-            clearCart();
             sessionStorage.removeItem(CHECKOUT_SESSION_KEY);
+            navigate(`/order-confirmation/${offlineOrder.id}`, { replace: true });
+            clearCart();
             setIsProcessing(false);
-            navigate(`/order-confirmation/${offlineOrder.id}`);
             return;
           }
 
