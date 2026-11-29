@@ -164,4 +164,38 @@ describe('Group 2 — Route SEO metadata, canonical URLs, social images, and noi
     expect(resolveSocialImage(null)).toBe('https://ateevibes.com/brand/og-image.png');
     unmount();
   });
+
+  it('emits per-route twitter:url and OG image dimensions that match the resolved image', async () => {
+    const { unmount } = renderRoute('/product/premium-matty-round-neck');
+
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="twitter:url"]')?.getAttribute('content')).toBe(
+        'https://ateevibes.com/product/premium-matty-round-neck',
+      );
+    });
+    expect(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe(
+      '1200',
+    );
+    expect(
+      document.querySelector('meta[property="og:image:height"]')?.getAttribute('content'),
+    ).toBe('1500');
+    expect(document.querySelector('meta[property="og:image:alt"]')?.getAttribute('content')).toBe(
+      document.title,
+    );
+    unmount();
+
+    const fallback = renderRoute('/about');
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="twitter:url"]')?.getAttribute('content')).toBe(
+        'https://ateevibes.com/about',
+      );
+    });
+    expect(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe(
+      '1200',
+    );
+    expect(
+      document.querySelector('meta[property="og:image:height"]')?.getAttribute('content'),
+    ).toBe('630');
+    fallback.unmount();
+  });
 });

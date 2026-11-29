@@ -35,6 +35,20 @@ export function resolveSocialImage(imagePath?: string | null): string {
   return `${siteConfig.url}${preferredPath}`;
 }
 
+export function resolveSocialImageDimensions(imagePath?: string | null): {
+  width: number;
+  height: number;
+} {
+  const socialImage = resolveSocialImage(imagePath);
+  if (/-1200\.webp(?:$|\?)/i.test(socialImage)) {
+    return { width: 1200, height: 1500 };
+  }
+  if (/\/catalog\/[^?]+\.jpe?g(?:$|\?)/i.test(socialImage)) {
+    return { width: 800, height: 1200 };
+  }
+  return { width: 1200, height: 630 };
+}
+
 export function generateProductJsonLd(product: Product) {
   const uniqueImages = Array.from(
     new Set(
