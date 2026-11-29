@@ -320,6 +320,10 @@ export const AccountOrderDetailPage: React.FC = () => {
                           <img
                             src={image}
                             alt={item.product?.name || 'Garment'}
+                            width={800}
+                            height={1000}
+                            loading="lazy"
+                            decoding="async"
                             className="w-12 h-14 object-cover rounded-lg bg-ivory border border-sandstone flex-shrink-0 print:hidden"
                           />
                           <div>

@@ -359,6 +359,10 @@ export const TrackOrderPage: React.FC = () => {
                         <img
                           src={item.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
                           alt={item.product?.name || 'Item'}
+                          width={800}
+                          height={1000}
+                          loading="lazy"
+                          decoding="async"
                           className="w-14 h-16 rounded-xl object-cover bg-ivory border border-sandstone"
                         />
                         <div>

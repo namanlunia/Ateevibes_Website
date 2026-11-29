@@ -267,6 +267,10 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
                             <img
                               src={p.variants[0]?.images[0] || '/brand/tshirt-silhouette.svg'}
                               alt={p.name}
+                              width={800}
+                              height={1000}
+                              loading="lazy"
+                              decoding="async"
                               className="w-12 h-14 object-cover rounded-lg bg-brand-cream/30"
                             />
                             <div>

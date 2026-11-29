@@ -42,8 +42,11 @@ export const AboutPage: React.FC = () => {
             <img
               src="/catalog/about-craft.jpg"
               alt="Ateevibes Knitwear Craftsmanship"
+              width={800}
+              height={1000}
               className="w-full h-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
 

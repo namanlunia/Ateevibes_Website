@@ -545,6 +545,10 @@ export const CheckoutPage: React.FC = () => {
                     <img
                       src={i.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
                       alt={i.product?.name}
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
                       className="w-8 h-10 object-cover rounded border border-sandstone"
                     />
                     <div>
@@ -1254,6 +1258,10 @@ export const CheckoutPage: React.FC = () => {
                       <img
                         src={item.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
                         alt={item.product?.name}
+                        width={800}
+                        height={1000}
+                        loading="lazy"
+                        decoding="async"
                         className="w-12 h-14 rounded-lg object-cover bg-white border border-sandstone shrink-0"
                       />
                       <div className="min-w-0">

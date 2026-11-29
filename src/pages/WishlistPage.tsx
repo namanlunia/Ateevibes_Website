@@ -134,6 +134,10 @@ export const WishlistPage: React.FC = () => {
                         srcSet={getProductSrcSet(product.variants[0]?.images?.[0])}
                         sizes={PRODUCT_IMAGE_SIZES}
                         alt={product.name}
+                        width={800}
+                        height={1000}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           e.currentTarget.srcset = '';
                           e.currentTarget.src = '/brand/placeholder.svg';

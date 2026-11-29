@@ -189,6 +189,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                         <img
                           src={item.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
                           alt={item.product?.name || 'T-shirt'}
+                          width={800}
+                          height={1000}
+                          loading="lazy"
+                          decoding="async"
                           className="w-16 h-20 rounded-xl object-cover bg-warm-ivory border border-sandstone shrink-0"
                         />
 

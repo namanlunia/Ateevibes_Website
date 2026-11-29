@@ -164,6 +164,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                     <img
                       src={featuredProduct.variants[0]?.images[0] || '/brand/tshirt-silhouette.svg'}
                       alt={featuredProduct.name}
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.src = '/brand/tshirt-silhouette.svg';
                       }}

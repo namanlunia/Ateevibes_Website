@@ -54,6 +54,9 @@ export const FlyToCart: React.FC = () => {
         <img
           src={flyData.imageUrl}
           alt=""
+          width={800}
+          height={1000}
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </motion.div>

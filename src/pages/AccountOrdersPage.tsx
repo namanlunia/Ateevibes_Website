@@ -236,6 +236,10 @@ export const AccountOrdersPage: React.FC = () => {
                               <img
                                 src={image}
                                 alt={item.product?.name || 'Product'}
+                                width={800}
+                                height={1000}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover"
                               />
                             </div>

@@ -35,6 +35,10 @@ export const StickyMobileBar: React.FC<StickyMobileBarProps> = ({
             <img
               src={selectedVariant.images?.[0] || '/brand/tshirt-silhouette.svg'}
               alt={product.name}
+              width={800}
+              height={1000}
+              loading="lazy"
+              decoding="async"
               className="w-11 h-12 rounded-lg object-cover bg-warm-ivory border border-sandstone"
             />
             <div>
