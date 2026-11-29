@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { buildRobotsTxt, buildSitemapXml, normalizeSiteUrl } from './scripts/generate-seo-files.mjs'
+import { buildRobotsTxt, buildSitemapXml, DEFAULT_SITE_URL, normalizeSiteUrl } from './scripts/generate-seo-files.mjs'
 
 function seoEnvPlugin(rawSiteUrl: string, siteLastmod: string | undefined, outDirName: string): Plugin {
   const siteUrl = normalizeSiteUrl(rawSiteUrl)
@@ -28,17 +28,9 @@ function seoEnvPlugin(rawSiteUrl: string, siteLastmod: string | undefined, outDi
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  if (mode === 'production') {
-    if (!env.VITE_SITE_URL) {
-      throw new Error('VITE_SITE_URL must be set for production builds (see .env.example).')
-    }
-    if (!env.VITE_API_BASE_URL || !env.VITE_API_BASE_URL.trim().startsWith('https://')) {
-      throw new Error('VITE_API_BASE_URL must be set to an https:// URL for production builds (see .env.example).')
-    }
-  }
   const outDirName = 'dist'
   return {
-    plugins: [react(), seoEnvPlugin(env.VITE_SITE_URL || '', env.SITE_LASTMOD, outDirName)],
+    plugins: [react(), seoEnvPlugin(env.VITE_SITE_URL || DEFAULT_SITE_URL, env.SITE_LASTMOD, outDirName)],
     build: {
       outDir: outDirName,
       chunkSizeWarningLimit: 800,
