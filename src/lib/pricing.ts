@@ -55,7 +55,7 @@ export function validatePromoCode(
     };
   }
 
-  const discount = Math.round((subtotal * promo.discountPercent) / 100);
+  const discount = Math.round(subtotal * promo.discountPercent) / 100;
   return {
     valid: true,
     code: promo.code,

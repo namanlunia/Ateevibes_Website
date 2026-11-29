@@ -68,11 +68,11 @@ describe('Pricing and Commerce Logic', () => {
     expect(result.discountAmount).toBe(100);
   });
 
-  it('rounds discount to the nearest rupee', () => {
-    // 10% of 599 is 59.9 -> rounds to 60
+  it('rounds discount to the nearest paisa (2 decimal places)', () => {
+    // 10% of 599 is 59.9 -> 59.90
     const result = validatePromoCode('ATEE10', 599, false);
     expect(result.valid).toBe(true);
-    expect(result.discountAmount).toBe(60);
+    expect(result.discountAmount).toBe(59.9);
   });
 
   it('validates WELCOME15 for first-time orders (15% discount)', () => {

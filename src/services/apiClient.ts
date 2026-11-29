@@ -140,8 +140,9 @@ async function apiRequest<T = any>(
 
 export const api = {
   get: <T = any>(endpoint: string, options?: RequestInit) => apiRequest<T>(endpoint, { method: "GET", ...options }),
-  post: <T = any>(endpoint: string, body?: any) =>
+  post: <T = any>(endpoint: string, body?: any, options?: RequestInit) =>
     apiRequest<T>(endpoint, {
+      ...options,
       method: "POST",
       body: body ? JSON.stringify(body) : undefined,
     }),

@@ -279,11 +279,19 @@ export const CheckoutPage: React.FC = () => {
 
     try {
       const serverOrder = await api.post<any>(API_ROUTES.checkout.createOrder, payload);
+      if (serverOrder?.orderToken && serverOrder?.id) {
+        orderService.saveOrderToken(serverOrder.id, serverOrder.orderToken);
+      }
 
       if (paymentMethod !== 'cod') {
-        const payRes = await api.post<any>(API_ROUTES.payments.createOrder, {
-          orderId: serverOrder.id,
-        });
+        const orderHeaders = serverOrder?.orderToken
+          ? { 'x-order-token': serverOrder.orderToken }
+          : undefined;
+        const payRes = await api.post<any>(
+          API_ROUTES.payments.createOrder,
+          { orderId: serverOrder.id },
+          orderHeaders ? { headers: orderHeaders } : undefined,
+        );
 
         if (payRes?.isSimulation === true) {
           if (!import.meta.env.DEV) {
