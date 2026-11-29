@@ -18,12 +18,12 @@ export const SignupPage: React.FC = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Password strength calculation
+  // Password strength calculation (aligned with backend SignupDto >= 8 chars + complexity)
   const getPasswordStrength = () => {
     if (!password) return { score: 0, label: '', color: '' };
     let score = 0;
-    if (password.length >= 6) score++;
     if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
 
@@ -38,8 +38,12 @@ export const SignupPage: React.FC = () => {
     e.preventDefault();
     setError('');
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.');
+      return;
+    }
+    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      setError('Password must include at least one letter and one number.');
       return;
     }
 

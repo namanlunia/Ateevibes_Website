@@ -56,6 +56,16 @@ async function fetchCategoriesLive(): Promise<Category[]> {
 }
 
 export const productService = {
+  invalidateCatalog(): void {
+    catalogCache = null;
+    catalogFetch = null;
+  },
+
+  invalidateCategories(): void {
+    categoriesCache = null;
+    categoriesFetch = null;
+  },
+
   async getAll(): Promise<Product[]> {
     const now = Date.now();
     if (catalogCache && now - catalogCache.fetchedAt < CATALOG_CACHE_TTL_MS) {

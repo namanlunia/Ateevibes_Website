@@ -28,8 +28,7 @@ import { POLICY_BULLETS } from '../config/policyCopy';
 import {
   validateLuhn,
   validateExpiry,
-  phoneRegex,
-  pinCodeRegex,
+  addressSchema,
   upiRegex,
   formatCardNumber,
   formatExpiryInput,
@@ -161,16 +160,28 @@ export const CheckoutPage: React.FC = () => {
 
   const breakdown = getBreakdown(false, paymentMethod === 'cod', isExpress);
 
-  // Step 1 Validation with automatic focus on first invalid field
+  // Step 1 Validation via shared Zod addressSchema with automatic focus on first invalid field
   const validateStep1 = () => {
     const errors: Record<string, string> = {};
-    if (addressData.fullName.trim().length < 2) errors.fullName = 'Name must be at least 2 characters';
-    if (!addressData.email.includes('@')) errors.email = 'Enter a valid email address';
-    if (!phoneRegex.test(addressData.phone)) errors.phone = 'Enter a valid 10-digit Indian phone (starts 6-9)';
-    if (addressData.addressLine1.trim().length < 5) errors.addressLine1 = 'Address must be at least 5 characters';
-    if (addressData.city.trim().length < 2) errors.city = 'City is required';
-    if (!addressData.state) errors.state = 'State is required';
-    if (!pinCodeRegex.test(addressData.pincode)) errors.pincode = 'Enter a valid 6-digit Indian PIN code';
+    const parsed = addressSchema.safeParse({
+      fullName: addressData.fullName.trim(),
+      email: addressData.email.trim(),
+      phone: addressData.phone.trim(),
+      addressLine1: addressData.addressLine1.trim(),
+      addressLine2: addressData.addressLine2,
+      landmark: addressData.landmark,
+      city: addressData.city.trim(),
+      state: addressData.state,
+      pincode: addressData.pincode.trim(),
+    });
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] || '');
+        if (key && !errors[key]) {
+          errors[key] = issue.message;
+        }
+      }
+    }
 
     setAddressErrors(errors);
 
@@ -262,48 +273,25 @@ export const CheckoutPage: React.FC = () => {
     setPaymentFailureError(null);
     setNetworkUnreachableError(null);
 
-    const nameParts = addressData.fullName.trim().split(' ');
-    const firstName = nameParts[0] || 'Customer';
-    const lastName = nameParts.slice(1).join(' ') || firstName;
-
     const payload = {
-      customer: {
-        email: addressData.email,
-        firstName,
-        lastName,
-        phone: addressData.phone,
-      },
       shippingAddress: {
-        fullName: addressData.fullName,
-        phone: addressData.phone,
-        email: addressData.email,
-        addressLine1: addressData.addressLine1,
+        fullName: addressData.fullName.trim(),
+        phone: addressData.phone.trim(),
+        email: addressData.email.trim(),
+        addressLine1: addressData.addressLine1.trim(),
         addressLine2: addressData.addressLine2 || '',
         landmark: addressData.landmark || '',
-        city: addressData.city,
+        city: addressData.city.trim(),
         state: addressData.state,
-        pincode: addressData.pincode,
-        postalCode: addressData.pincode,
-        country: 'IN',
-      },
-      billingAddress: {
-        addressLine1: addressData.addressLine1,
-        addressLine2: addressData.addressLine2 || '',
-        landmark: addressData.landmark || '',
-        city: addressData.city,
-        state: addressData.state,
-        postalCode: addressData.pincode,
-        country: 'IN',
+        pincode: addressData.pincode.trim(),
       },
       items: items.map((i) => ({
         productId: i.productId || i.product?.id || '',
         variantId: i.variantId || i.variant?.id || (i.product?.variants?.[0]?.id ?? ''),
         size: i.size || 'M',
         quantity: i.qty || 1,
-        price: i.product?.mrp || 0,
       })),
       promoCode: promoCode || undefined,
-      shippingMethod: isExpress ? ('express' as const) : ('standard' as const),
       paymentMethod,
       isCod: paymentMethod === 'cod',
       isExpress,
@@ -366,6 +354,7 @@ export const CheckoutPage: React.FC = () => {
       await addOrder(finalOrder);
 
       productService.decrementStock(items);
+      productService.invalidateCatalog();
       sessionStorage.removeItem(CHECKOUT_SESSION_KEY);
       idempotencyKeyRef.current =
         typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
