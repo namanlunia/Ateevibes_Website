@@ -1224,7 +1224,7 @@ export const HomePage: React.FC = () => {
                     Choose Size
                   </span>
                   <div className="flex gap-2">
-                    {(['S', 'M', 'L', 'XL'] as SizeType[]).map((s) => (
+                    {(['S', 'M', 'L', 'XL', 'XXL'] as SizeType[]).map((s) => (
                       <button
                         key={s}
                         onClick={() => setMorphSize(s)}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Seo } from '../components/seo/Seo';
+import { siteConfig } from '../config/site';
 
 export const PrivacyPage: React.FC = () => {
   return (
@@ -76,8 +77,11 @@ export const PrivacyPage: React.FC = () => {
             <h2 className="font-serif text-xl font-normal text-obsidian tracking-tight">6. Contact Our Data Officer</h2>
             <p>
               If you have any questions regarding your personal information, or wish to request data deletion, contact us at{' '}
-              <a href="mailto:privacy@ateevibes.com" className="font-bold text-gold hover:text-obsidian transition-colors underline">
-                privacy@ateevibes.com
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="font-bold text-gold hover:text-obsidian transition-colors underline"
+              >
+                {siteConfig.contact.email}
               </a>.
             </p>
           </section>
