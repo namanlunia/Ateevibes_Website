@@ -528,6 +528,10 @@ export const HomePage: React.FC = () => {
                       srcSet={getProductSrcSet(featuredSlides[0].image)}
                       sizes={PRODUCT_IMAGE_SIZES}
                       alt={featuredSlides[0].name}
+                      width={800}
+                      height={1000}
+                      fetchPriority="high"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.srcset = '';
                         e.currentTarget.src = '/brand/tshirt-silhouette.svg';
@@ -608,6 +612,8 @@ export const HomePage: React.FC = () => {
                             srcSet={getProductSrcSet(currentSlide.image)}
                             sizes={PRODUCT_IMAGE_SIZES}
                             alt={`${currentSlide.name} - Featured Drop`}
+                            width={800}
+                            height={1000}
                             loading={activeSlideIndex === 0 ? "eager" : "lazy"}
                             fetchPriority={activeSlideIndex === 0 ? "high" : "low"}
                             decoding="async"
@@ -817,7 +823,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet('/products/500/pastel-green.jpg')}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt="Round Neck T-shirts"
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = '';
                     e.currentTarget.src = '/brand/placeholder.svg';
@@ -853,7 +862,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet('/products/1400/white.jpg')}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt="Polo Collar T-shirts"
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = '';
                     e.currentTarget.src = '/brand/placeholder.svg';
@@ -889,7 +901,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet('/products/1007/black.jpg')}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt="China Jacquard Drops"
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = '';
                     e.currentTarget.src = '/brand/placeholder.svg';
@@ -925,7 +940,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet('/products/102/r-gold.jpg')}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt="Signature Printed Tees"
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = '';
                     e.currentTarget.src = '/brand/placeholder.svg';
@@ -961,7 +979,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet("/products/500/pastel-green.jpg")}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt="Kids styles — dropping soon"
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = "";
                     e.currentTarget.src = "/brand/placeholder.svg";
@@ -1114,6 +1135,10 @@ export const HomePage: React.FC = () => {
                       key={activeMorphVariant.id}
                       src={activeMorphVariant.images[0] || '/brand/tshirt-silhouette.svg'}
                       alt={`${morphProduct.name} in ${activeMorphVariant.colourName}`}
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 1.04 }}
@@ -1309,7 +1334,10 @@ export const HomePage: React.FC = () => {
                   srcSet={getProductSrcSet(activeFabric.image)}
                   sizes={PRODUCT_IMAGE_SIZES}
                   alt={activeFabric.name}
+                  width={800}
+                  height={1000}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.srcset = '';
                     e.currentTarget.src = '/brand/placeholder.svg';
@@ -1447,7 +1475,10 @@ export const HomePage: React.FC = () => {
                 srcSet={getProductSrcSet('/products/1007/green.jpg')}
                 sizes={PRODUCT_IMAGE_SIZES}
                 alt="Ateevibes Editorial Lookbook"
+                width={800}
+                height={1000}
                 loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.srcset = '';
                   e.currentTarget.src = '/brand/placeholder.svg';

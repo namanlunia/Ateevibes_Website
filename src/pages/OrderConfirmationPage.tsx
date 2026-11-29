@@ -161,7 +161,11 @@ export const OrderConfirmationPage: React.FC = () => {
                 <div className="flex items-center gap-3.5">
                   <img
                     src={item.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
-                    alt={item.product?.name}
+                    alt={item.product?.name || 'Ordered T-shirt'}
+                    width={800}
+                    height={1000}
+                    loading="lazy"
+                    decoding="async"
                     className="w-12 h-14 object-cover rounded-xl border border-sandstone bg-ivory"
                   />
                   <div>

@@ -366,6 +366,9 @@ export const ProductPage: React.FC = () => {
                 srcSet={getProductSrcSet(activeMainImage)}
                 sizes={PRODUCT_IMAGE_SIZES}
                 alt={`${product.name} view`}
+                width={800}
+                height={1000}
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.srcset = '';
                   e.currentTarget.src = '/brand/tshirt-silhouette.svg';
@@ -413,7 +416,11 @@ export const ProductPage: React.FC = () => {
                       src={img}
                       srcSet={getProductSrcSet(img)}
                       sizes="80px"
-                      alt="thumbnail"
+                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.srcset = '';
                         e.currentTarget.src = '/brand/placeholder.svg';

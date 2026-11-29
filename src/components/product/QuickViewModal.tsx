@@ -108,6 +108,9 @@ export const QuickViewModal: React.FC = () => {
                 srcSet={getProductSrcSet(activeImage)}
                 sizes={PRODUCT_IMAGE_SIZES}
                 alt={`${product.name} - ${selectedVariant.colourName}`}
+                width={800}
+                height={1000}
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.srcset = '';
                   e.currentTarget.src = '/brand/placeholder.svg';
@@ -131,7 +134,11 @@ export const QuickViewModal: React.FC = () => {
                       src={img}
                       srcSet={getProductSrcSet(img)}
                       sizes="64px"
-                      alt="thumbnail"
+                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.srcset = '';
                         e.currentTarget.src = '/brand/placeholder.svg';

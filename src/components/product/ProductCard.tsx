@@ -198,6 +198,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               srcSet={getProductSrcSet(prevVariant.images?.[0] || '')}
               sizes={PRODUCT_IMAGE_SIZES}
               alt=""
+              width={800}
+              height={1000}
+              decoding="async"
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
@@ -209,7 +212,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             srcSet={getProductSrcSet(mainImage)}
             sizes={PRODUCT_IMAGE_SIZES}
             alt={`${product.name} - ${displayVariant.colourName}`}
+            width={800}
+            height={1000}
             loading="lazy"
+            decoding="async"
             onError={(e) => {
               e.currentTarget.srcset = '';
               e.currentTarget.src = '/brand/placeholder.svg';
@@ -226,7 +232,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               srcSet={getProductSrcSet(secondImage)}
               sizes={PRODUCT_IMAGE_SIZES}
               alt={`${product.name} alternate view`}
+              width={800}
+              height={1000}
               loading="lazy"
+              decoding="async"
               onError={(e) => {
                 e.currentTarget.srcset = '';
                 e.currentTarget.src = '/brand/placeholder.svg';

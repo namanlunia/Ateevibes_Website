@@ -119,6 +119,9 @@ export const ProductLightbox: React.FC<ProductLightboxProps> = ({
             srcSet={getProductSrcSet(images[currentIndex])}
             sizes={PRODUCT_IMAGE_SIZES}
             alt={title}
+            width={800}
+            height={1000}
+            decoding="async"
             onError={(e) => {
               e.currentTarget.srcset = '';
               e.currentTarget.src = '/brand/placeholder.svg';
@@ -168,7 +171,15 @@ export const ProductLightbox: React.FC<ProductLightboxProps> = ({
                   currentIndex === i ? 'border-brand-green scale-105' : 'border-white/20 opacity-50'
                 }`}
               >
-                <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                <img
+                  src={img}
+                  alt={`${title} thumbnail ${i + 1}`}
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               </button>
             ))}
           </div>

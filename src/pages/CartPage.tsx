@@ -171,6 +171,10 @@ export const CartPage: React.FC = () => {
                       <img
                         src={item.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
                         alt={item.product?.name || 'T-shirt'}
+                        width={800}
+                        height={1000}
+                        loading="lazy"
+                        decoding="async"
                         className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover bg-warm-ivory border border-sandstone shrink-0"
                       />
                       <div className="space-y-1 min-w-0">
@@ -250,7 +254,11 @@ export const CartPage: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <img
                             src={saved.variant?.images?.[0] || '/brand/tshirt-silhouette.svg'}
-                            alt={saved.product?.name}
+                            alt={saved.product?.name || 'Saved T-shirt'}
+                            width={800}
+                            height={1000}
+                            loading="lazy"
+                            decoding="async"
                             className="w-12 h-14 rounded-lg object-cover bg-white border border-sandstone"
                           />
                           <div>
