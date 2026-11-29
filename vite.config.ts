@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { buildRobotsTxt, buildSitemapXml, normalizeSiteUrl } from './scripts/generate-seo-files.mjs'
 
-function seoEnvPlugin(rawSiteUrl: string, outDirName: string): Plugin {
+function seoEnvPlugin(rawSiteUrl: string, siteLastmod: string | undefined, outDirName: string): Plugin {
   const siteUrl = normalizeSiteUrl(rawSiteUrl)
   return {
     name: 'ateevibes-seo-env',
@@ -15,7 +15,11 @@ function seoEnvPlugin(rawSiteUrl: string, outDirName: string): Plugin {
       const distDir = path.resolve(process.cwd(), outDirName)
       if (fs.existsSync(distDir)) {
         fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(siteUrl), 'utf8')
-        fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(siteUrl), 'utf8')
+        fs.writeFileSync(
+          path.join(distDir, 'sitemap.xml'),
+          buildSitemapXml(siteUrl, siteLastmod),
+          'utf8',
+        )
       }
     },
   }
@@ -24,9 +28,12 @@ function seoEnvPlugin(rawSiteUrl: string, outDirName: string): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  if (mode === 'production' && !env.VITE_SITE_URL) {
+    throw new Error('VITE_SITE_URL must be set for production builds (see .env.example).')
+  }
   const outDirName = 'dist'
   return {
-    plugins: [react(), seoEnvPlugin(env.VITE_SITE_URL || '', outDirName)],
+    plugins: [react(), seoEnvPlugin(env.VITE_SITE_URL || '', env.SITE_LASTMOD, outDirName)],
     build: {
       outDir: outDirName,
       chunkSizeWarningLimit: 800,
