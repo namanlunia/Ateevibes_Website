@@ -11,6 +11,10 @@ interface StoredUserRecord extends User {
   passwordHash: string;
 }
 
+function isLocalAuthFallbackAllowed(): boolean {
+  return Boolean(import.meta.env.DEV && import.meta.env.VITE_ENABLE_MOCK_FALLBACK === "true");
+}
+
 function getStoredUsers(): StoredUserRecord[] {
   try {
     const raw = localStorage.getItem(USERS_DB_KEY);
@@ -79,7 +83,14 @@ export const authService = {
       if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
         throw new Error(error.message || "Invalid email or password. Please check your credentials.", { cause: error });
       }
-      // Backend offline or timeout -> proceed to local offline fallback
+      if (!isLocalAuthFallbackAllowed()) {
+        throw new Error("Authentication service is currently unavailable. Please try again shortly.", { cause: error });
+      }
+      // Dev mock fallback explicitly enabled
+    }
+
+    if (!isLocalAuthFallbackAllowed()) {
+      throw new Error("Authentication failed. Please try again.");
     }
 
     await new Promise((r) => setTimeout(r, 80));
@@ -133,7 +144,14 @@ export const authService = {
       if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
         throw new Error(error.message || "Registration failed. An account with this email may already exist.", { cause: error });
       }
-      // Fallback to local storage on offline/timeout
+      if (!isLocalAuthFallbackAllowed()) {
+        throw new Error("Registration service is currently unavailable. Please try again shortly.", { cause: error });
+      }
+      // Dev mock fallback explicitly enabled
+    }
+
+    if (!isLocalAuthFallbackAllowed()) {
+      throw new Error("Registration failed. Please try again.");
     }
 
     await new Promise((r) => setTimeout(r, 80));

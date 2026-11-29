@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { orderService } from '../services/orderService';
 import { productService } from '../services/productService';
+import { authService } from '../services/authService';
 import { useCartStore } from '../store/cartStore';
 import { useOrdersStore } from '../store/ordersStore';
 import { useUIStore } from '../store/uiStore';
@@ -138,5 +139,30 @@ describe('Production Offline Safety & No Fake Orders', () => {
     expect(useCartStore.getState().items.reduce((s, i) => s + i.qty, 0)).toBe(initialCartCount);
     expect(useOrdersStore.getState().orders.length).toBe(0);
     expect(localStorage.getItem('atv:v1:orders')).toBeNull();
+  });
+
+  it('fails closed on authService.login and signup when API is offline and mock fallback is disabled', async () => {
+    localStorage.setItem(
+      'atv:v1:users_db',
+      JSON.stringify([
+        {
+          id: 'usr-local',
+          name: 'Local User',
+          email: 'local@example.com',
+          savedAddresses: [],
+          passwordHash: 'Password123!',
+        },
+      ])
+    );
+
+    vi.spyOn(api, 'post').mockRejectedValue(new Error('Network offline'));
+
+    await expect(authService.login('local@example.com', 'Password123!')).rejects.toThrow(
+      'Authentication service is currently unavailable'
+    );
+    await expect(
+      authService.signup('New User', 'new@example.com', 'Password123!')
+    ).rejects.toThrow('Registration service is currently unavailable');
+    expect(authService.getCurrentUser()).toBeNull();
   });
 });
