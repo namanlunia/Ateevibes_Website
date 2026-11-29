@@ -67,7 +67,7 @@ export interface Address {
   isDefault?: boolean;
 }
 
-export type OrderStatus = 'placed' | 'packed' | 'shipped' | 'out_for_delivery' | 'delivered';
+export type OrderStatus = 'placed' | 'packed' | 'shipped' | 'out_for_delivery' | 'delivered' | 'cancelled';
 export type PaymentMethod = 'upi' | 'card' | 'netbanking' | 'cod';
 
 export interface Order {

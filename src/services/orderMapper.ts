@@ -107,6 +107,7 @@ export function normalizeServerOrder(
     "shipped",
     "out_for_delivery",
     "delivered",
+    "cancelled",
   ].includes(rawStatus)
     ? (rawStatus as OrderStatus)
     : "placed";
@@ -123,6 +124,22 @@ export function normalizeServerOrder(
   const estimatedDeliveryDate =
     typeof o.estimatedDeliveryDate === "string" ? o.estimatedDeliveryDate : "";
 
+  const latestShipment = Array.isArray(o.shipments) && o.shipments.length > 0 ? o.shipments[0] : null;
+  const courier =
+    typeof o.courier === "string" && o.courier
+      ? o.courier
+      : typeof latestShipment?.courier === "string" && latestShipment.courier
+      ? latestShipment.courier
+      : undefined;
+  const carrier = typeof o.carrier === "string" && o.carrier ? o.carrier : courier;
+  const trackingNumber =
+    typeof o.trackingNumber === "string" && o.trackingNumber
+      ? o.trackingNumber
+      : typeof latestShipment?.trackingNumber === "string" && latestShipment.trackingNumber
+      ? latestShipment.trackingNumber
+      : undefined;
+  const awb = typeof o.awb === "string" && o.awb ? o.awb : trackingNumber;
+
   return {
     id,
     createdAt,
@@ -138,5 +155,9 @@ export function normalizeServerOrder(
     paymentMethod,
     paymentStatus,
     estimatedDeliveryDate,
+    ...(carrier ? { carrier } : {}),
+    ...(courier ? { courier } : {}),
+    ...(awb ? { awb } : {}),
+    ...(trackingNumber ? { trackingNumber } : {}),
   };
 }

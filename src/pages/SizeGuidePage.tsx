@@ -203,7 +203,7 @@ export const SizeGuidePage: React.FC = () => {
             </div>
 
             <a
-              href={`https://wa.me/919999999999?text=${encodeURIComponent('Hi Ateevibes team, can you help me choose the right size?')}`}
+              href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Ateevibes team, can you help me choose the right size?')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-luxury"

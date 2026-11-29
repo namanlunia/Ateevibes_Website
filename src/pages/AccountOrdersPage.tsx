@@ -56,6 +56,13 @@ const statusConfig: Record<
     dot: 'bg-obsidian',
     icon: CheckCircle2,
   },
+  cancelled: {
+    label: 'Cancelled',
+    bg: 'bg-warm-ivory border-sandstone/80',
+    text: 'text-graphite',
+    dot: 'bg-graphite',
+    icon: Clock,
+  },
 };
 
 export const AccountOrdersPage: React.FC = () => {

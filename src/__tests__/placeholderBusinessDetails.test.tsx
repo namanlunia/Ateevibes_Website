@@ -5,6 +5,8 @@ import { siteConfig } from '../config/site';
 import { WhatsAppFloat } from '../components/layout/WhatsAppFloat';
 import { generateOrganizationJsonLd } from '../lib/seo';
 import { ContactPage } from '../pages/ContactPage';
+import { SizeGuidePage } from '../pages/SizeGuidePage';
+import { HelmetProvider } from 'react-helmet-async';
 
 describe('Placeholder Business Details Protection', () => {
   it('publishes confirmed contact details while keeping unconfirmed ones placeholder', () => {
@@ -46,5 +48,18 @@ describe('Placeholder Business Details Protection', () => {
     expect(screen.getByText(/Instant WhatsApp Concierge/i)).toBeInTheDocument();
     expect(screen.getByText(/Email Concierge/i)).toBeInTheDocument();
     expect(screen.getByText('ateevibes@gmail.com')).toBeInTheDocument();
+  });
+
+  it('uses the confirmed company WhatsApp number on SizeGuidePage concierge link', () => {
+    render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <SizeGuidePage />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    const link = screen.getByRole('link', { name: /Ask Sizing Concierge/i });
+    expect(link.getAttribute('href')).toContain('wa.me/917378475666');
+    expect(link.getAttribute('href')).not.toContain('9999999999');
   });
 });

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { TrackOrderPage } from '../pages/TrackOrderPage';
 import { orderService } from '../services/orderService';
+import { normalizeServerOrder } from '../services/orderMapper';
 import { Order } from '../types';
 
 vi.mock('../services/orderService', () => ({
@@ -121,5 +122,28 @@ describe('TrackOrderPage Tracking Details & WhatsApp Concierge', () => {
       expect(href).toContain('917378475666');
       expect(href).not.toContain('9999999999');
     });
+  });
+
+  it('normalizes carrier, courier, awb, trackingNumber, and cancelled status from server order payload', () => {
+    const normalized = normalizeServerOrder({
+      id: 'ATV-SRV-1',
+      status: 'cancelled',
+      paymentMethod: 'upi',
+      paymentStatus: 'paid',
+      subtotal: 1299,
+      grandTotal: 1378,
+      shipments: [
+        {
+          courier: 'Blue Dart Express',
+          trackingNumber: 'BLU-778899',
+        },
+      ],
+    });
+
+    expect(normalized.status).toBe('cancelled');
+    expect(normalized.courier).toBe('Blue Dart Express');
+    expect(normalized.carrier).toBe('Blue Dart Express');
+    expect(normalized.trackingNumber).toBe('BLU-778899');
+    expect(normalized.awb).toBe('BLU-778899');
   });
 });
