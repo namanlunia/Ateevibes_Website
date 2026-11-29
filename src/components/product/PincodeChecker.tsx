@@ -17,11 +17,8 @@ export const PincodeChecker: React.FC = () => {
       return;
     }
 
-    setStatus('checking');
-    setTimeout(() => {
-      setStatus('serviceable');
-      setMessage('Delivery in 3 to 7 business days • Cash on Delivery available');
-    }, 350);
+    setStatus('serviceable');
+    setMessage('PIN format verified • Estimated delivery in 3 to 7 business days (COD availability confirmed at checkout)');
   };
 
   return (

@@ -175,35 +175,6 @@
   transform: translateY(1px) scale(0.98);
 }
 
-/* Luxury Matte Black & Ivory Action Buttons */
-.btn-oxblood,
-.btn-cobalt,
-.btn-emerald {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  background-color: var(--primary-black);
-  color: var(--warm-ivory);
-  border: 1px solid var(--border-dark);
-  border-radius: 9999px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: all 0.25s ease;
-}
-
-.btn-oxblood:hover:not(:disabled),
-.btn-cobalt:hover:not(:disabled),
-.btn-emerald:hover:not(:disabled) {
-  background-color: var(--deep-black);
-  border-color: var(--gold);
-  color: var(--white);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.25);
-}
-
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

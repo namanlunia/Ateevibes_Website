@@ -30,6 +30,13 @@ export const Preloader: React.FC = () => {
 
   const startTimeRef = useRef<number>(0);
   const isFinishedRef = useRef(false);
+  const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
+    };
+  }, []);
 
   const finish = useCallback(() => {
     if (isFinishedRef.current) return;
@@ -38,7 +45,8 @@ export const Preloader: React.FC = () => {
     setIsExiting(true);
 
     const fadeDuration = shouldReduceMotion ? 200 : PRELOADER_TIMING.FADE_OUT_MS;
-    setTimeout(() => {
+    if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
+    fadeTimeoutRef.current = setTimeout(() => {
       setPreloaderFinished(true);
       setIsVisible(false);
     }, fadeDuration);

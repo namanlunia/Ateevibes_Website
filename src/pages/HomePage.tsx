@@ -414,8 +414,8 @@ export const HomePage: React.FC = () => {
     if (!newsletterEmail) return;
     setNewsletterSubscribed(true);
     addToast({
-      type: 'success',
-      message: 'Welcome to the Ateevibes Club! Code WELCOME15 activated for 15% off.',
+      type: 'info',
+      message: 'Club email sign-ups are opening soon — apply code WELCOME15 at checkout for 15% off your first order.',
     });
   };
 
@@ -1546,7 +1546,7 @@ export const HomePage: React.FC = () => {
               {newsletterSubscribed ? (
                 <div className="p-4 rounded-2xl bg-deepBlack border border-gold/40 text-ivory text-xs sm:text-sm font-medium inline-flex items-center gap-2 shadow-luxury font-sans">
                   <Check className="w-4 h-4 text-gold" />
-                  <span>Thank you! (Demo Mode: Newsletter subscriptions connect to your email service in production. You can use code WELCOME15 on your first order.)</span>
+                  <span>Club newsletter sign-ups are opening soon. Use code WELCOME15 directly at checkout for 15% off your first order.</span>
                 </div>
               ) : (
                 <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto font-sans">

@@ -112,6 +112,13 @@ export const CheckoutPage: React.FC = () => {
   const isOfflineCatalog = useUIStore((state) => state.isOfflineCatalog);
   const [termsAccepted, setTermsAccepted] = useState(true);
   const isPlacingOrderRef = useRef(false);
+  const focusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+    };
+  }, []);
 
   // Redirect if cart is empty (unless an order was just placed)
   useEffect(() => {
@@ -148,7 +155,8 @@ export const CheckoutPage: React.FC = () => {
       const fieldOrder = ['fullName', 'email', 'phone', 'addressLine1', 'city', 'state', 'pincode'];
       const firstInvalid = fieldOrder.find((f) => errors[f]);
       if (firstInvalid) {
-        setTimeout(() => {
+        if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = setTimeout(() => {
           const el = document.getElementById(firstInvalid) || document.querySelector(`[name="${firstInvalid}"]`);
           if (el) (el as HTMLElement).focus();
         }, 50);
@@ -185,7 +193,8 @@ export const CheckoutPage: React.FC = () => {
       const fieldOrder = ['upiId', 'cardNumber', 'cardExpiry', 'cardCvv', 'cardName'];
       const firstInvalid = fieldOrder.find((f) => errors[f]);
       if (firstInvalid) {
-        setTimeout(() => {
+        if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = setTimeout(() => {
           const el = document.getElementById(firstInvalid) || document.querySelector(`[name="${firstInvalid}"]`);
           if (el) (el as HTMLElement).focus();
         }, 50);
@@ -843,7 +852,7 @@ export const CheckoutPage: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-bold text-xs sm:text-sm text-obsidian">Express Priority Air</p>
-                        <p className="text-xs text-graphite/70">2 to 3 business days • ₹99 express surcharge</p>
+                        <p className="text-xs text-graphite/70">{commerceConfig.EXPRESS_DELIVERY_DAYS} • {formatPrice(commerceConfig.EXPRESS_SURCHARGE)} express surcharge</p>
                       </div>
                     </div>
                     <span className="font-bold text-xs sm:text-sm text-obsidian tabular-nums">
@@ -1121,7 +1130,7 @@ export const CheckoutPage: React.FC = () => {
                     <span className="font-bold text-obsidian uppercase tracking-wider block text-[11px]">
                       Payment & Shipping
                     </span>
-                    <p><strong>Shipping:</strong> {isExpress ? 'Express Priority Air (2-3 days, ₹99 surcharge)' : 'Standard Surface (3 to 5 business days)'}</p>
+                    <p><strong>Shipping:</strong> {isExpress ? `Express Priority Air (${commerceConfig.EXPRESS_DELIVERY_DAYS}, ${formatPrice(commerceConfig.EXPRESS_SURCHARGE)} surcharge)` : `Standard Surface (${commerceConfig.DELIVERY_ESTIMATE_DAYS})`}</p>
                     <p><strong>Payment Method:</strong> <span className="uppercase font-bold text-obsidian">{paymentMethod}</span></p>
                     <button onClick={() => setCurrentStep(3)} className="text-gold font-semibold underline pt-2 block hover:text-obsidian transition-colors">
                       Change payment method

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Sparkles, Plus, Check } from "lucide-react";
 import { useCartStore } from "../../store/cartStore";
@@ -32,6 +32,14 @@ export const RecommendedStyles: React.FC<RecommendedStylesProps> = ({
   const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
   // Track recently added product IDs for 1.2s morph to checkmark
   const [justAddedMap, setJustAddedMap] = useState<Record<string, boolean>>({});
+  const justAddedTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+
+  useEffect(() => {
+    const timers = justAddedTimersRef.current;
+    return () => {
+      Object.values(timers).forEach(clearTimeout);
+    };
+  }, []);
 
   // Filter recommendations:
   // 1. Not already in bag (by productId)
@@ -103,8 +111,12 @@ export const RecommendedStyles: React.FC<RecommendedStylesProps> = ({
 
     // Morph + to checkmark for 1.2s
     setJustAddedMap((prev) => ({ ...prev, [product.id]: true }));
-    setTimeout(() => {
+    if (justAddedTimersRef.current[product.id]) {
+      clearTimeout(justAddedTimersRef.current[product.id]);
+    }
+    justAddedTimersRef.current[product.id] = setTimeout(() => {
       setJustAddedMap((prev) => ({ ...prev, [product.id]: false }));
+      delete justAddedTimersRef.current[product.id];
     }, 1200);
 
     const lineId = `${product.id}-${variant.id}-${size}`;

@@ -30,11 +30,10 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({ isOpen, onClose, produ
       return;
     }
 
-    // SAMPLE DATA: replace before launch
     addToast({
-      type: 'success',
-      message: 'Review submitted! Thank you for sharing your vibes.',
-      duration: 4000,
+      type: 'info',
+      message: 'Verified customer reviews are currently collected post-delivery; live on-site posting is opening soon.',
+      duration: 4500,
     });
 
     onClose();

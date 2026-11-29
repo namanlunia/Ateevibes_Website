@@ -30,17 +30,18 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
 
   // Load recent searches
   useEffect(() => {
-    if (isOpen) {
-      try {
-        const stored = localStorage.getItem(RECENT_KEY);
-        if (stored) setRecentSearches(JSON.parse(stored));
-      } catch {
-        // ignore
-      }
-      setTimeout(() => inputRef.current?.focus(), 80);
-    } else {
+    if (!isOpen) {
       setQuery('');
+      return;
     }
+    try {
+      const stored = localStorage.getItem(RECENT_KEY);
+      if (stored) setRecentSearches(JSON.parse(stored));
+    } catch {
+      // ignore
+    }
+    const timer = setTimeout(() => inputRef.current?.focus(), 80);
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
   const saveRecentSearch = (term: string) => {

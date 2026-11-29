@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Eye, Plus, Star, Check } from 'lucide-react';
@@ -68,6 +68,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [addedSize, setAddedSize] = useState<string | null>(null);
+  const quickAddTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (quickAddTimerRef.current) clearTimeout(quickAddTimerRef.current);
+    };
+  }, []);
 
   // Sync initialColourSlug when shop filter changes
   useEffect(() => {
@@ -143,7 +150,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     });
 
     setAddedSize(size);
-    setTimeout(() => setAddedSize(null), 1200);
+    if (quickAddTimerRef.current) clearTimeout(quickAddTimerRef.current);
+    quickAddTimerRef.current = setTimeout(() => setAddedSize(null), 1200);
 
     addToast({
       type: 'success',

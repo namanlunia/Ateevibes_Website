@@ -140,8 +140,6 @@ export default {
         drawer: '60',
         modal: '70',
         toast: '80',
-        curtain: '90',
-        cursor: '100',
         preloader: '110',
       },
       keyframes: {

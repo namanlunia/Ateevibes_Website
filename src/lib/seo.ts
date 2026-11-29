@@ -1,15 +1,6 @@
 import { siteConfig, activeSocials } from '../config/site';
 import { Product } from '../types';
 
-export interface SEOProps {
-  title?: string;
-  description?: string;
-  canonical?: string;
-  ogImage?: string;
-  type?: 'website' | 'product' | 'article';
-  product?: Product;
-}
-
 export function generateProductJsonLd(product: Product) {
   return {
     '@context': 'https://schema.org/',

@@ -51,10 +51,16 @@ export const Navbar: React.FC = () => {
     return unsubscribe;
   }, []);
 
-  // Close mega menu on route change
+  // Close mega menu on route change and clear pending hover timeout on unmount
   useEffect(() => {
     setIsMegaMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
+    };
+  }, []);
 
   const handleMegaMenuEnter = () => {
     if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);

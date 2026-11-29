@@ -17,21 +17,6 @@
   --secondary-text: #77736b;
   --white: #ffffff;
 
-  /* Legacy color aliases safely mapped to the strict brand palette */
-  --oxblood: #191919;
-  --oxblood-dark: #111111;
-  --oxblood-light: #292925;
-  --cobalt: #111111;
-  --cobalt-dark: #191919;
-  --cobalt-light: #292925;
-  --deep-emerald: #191919;
-  --emerald-dark: #111111;
-  --emerald-light: #292925;
-  --warm-clay: #d8d2c7;
-  --clay: #d8d2c7;
-  --clay-light: #f5f1e8;
-  --warm-neutral: #f5f1e8;
-  --neutral-warm: #f5f1e8;
   --graphite: #292925;
 
   /* Surfaces */

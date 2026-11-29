@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import confetti from 'canvas-confetti';
 import { ArrowRight, CheckCircle2, ShieldCheck, Truck, CreditCard } from 'lucide-react';
 import { activeSocials, siteConfig } from '../../config/site';
 import { useUIStore } from '../../store/uiStore';
@@ -24,23 +23,12 @@ export const Footer: React.FC = () => {
   } = useForm<NewsletterForm>();
 
   const onSubmit = async (_data: NewsletterForm) => {
-    await new Promise((r) => setTimeout(r, 400));
     setSubscribed(true);
     reset();
 
-    // Trigger champagne gold & ivory confetti dots
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.85 },
-      colors: ['#c9a45c', '#dfca95', '#f7f4ee', '#292925'],
-      shapes: ['circle'],
-      scalar: 0.9,
-    });
-
     addToast({
-      type: 'success',
-      message: 'Welcome to the Ateevibes rotation! Check your inbox soon.',
+      type: 'info',
+      message: 'Drop alerts and newsletter subscriptions are opening soon. Follow our social channels for launch updates.',
     });
   };
 
@@ -200,7 +188,7 @@ export const Footer: React.FC = () => {
             {subscribed ? (
               <div className="p-3.5 rounded-xl bg-graphite border border-gold/40 flex items-center gap-2.5 text-xs text-ivory font-medium">
                 <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                <span>You're in! Welcome to the Ateevibes community.</span>
+                <span>Thanks for your interest — email drop alerts are opening soon.</span>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">

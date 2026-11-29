@@ -14,6 +14,7 @@ import {
 import { useUIStore } from '../store/uiStore';
 import { siteConfig } from '../config/site';
 import { contactSchema } from '../lib/validators';
+import { api, ApiError } from '../services/apiClient';
 
 const SUBJECT_OPTIONS = [
   'Order Status & Tracking Inquiry',
@@ -23,6 +24,16 @@ const SUBJECT_OPTIONS = [
   'Wholesale & Bulk Orders',
   'General Feedback or Suggestion',
 ];
+
+function mapSubjectToCategory(subject: string): 'PAYMENT' | 'DELIVERY' | 'PRODUCT' | 'GENERAL' {
+  if (subject === 'Order Status & Tracking Inquiry' || subject === 'Return or Size Exchange Request') {
+    return 'DELIVERY';
+  }
+  if (subject === 'Product Fabric & Care Details' || subject === 'Size & Fit Recommendation') {
+    return 'PRODUCT';
+  }
+  return 'GENERAL';
+}
 
 export const ContactPage: React.FC = () => {
   const addToast = useUIStore((state) => state.addToast);
@@ -38,10 +49,13 @@ export const ContactPage: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [ticketNumber, setTicketNumber] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+    setSubmitError(null);
 
     const result = contactSchema.safeParse(formData);
     if (!result.success) {
@@ -56,14 +70,33 @@ export const ContactPage: React.FC = () => {
     }
 
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-
-    addToast({
-      type: 'success',
-      message: 'Your message has been sent. Our team will get back to you within 24 hours.',
-    });
+    try {
+      const ticket = await api.post<{ ticketNumber?: string }>('/support/tickets', {
+        customerName: formData.name.trim(),
+        customerEmail: formData.email.trim(),
+        customerPhone: formData.phone.trim() || undefined,
+        category: mapSubjectToCategory(formData.subject),
+        subject: formData.subject,
+        message: formData.message.trim(),
+      });
+      setTicketNumber(ticket?.ticketNumber || null);
+      setIsSubmitted(true);
+      addToast({
+        type: 'success',
+        message: ticket?.ticketNumber
+          ? `Inquiry ${ticket.ticketNumber} received. Our team will reply within 24 hours.`
+          : 'Your inquiry has been received. Our team will get back to you within 24 hours.',
+      });
+    } catch (err) {
+      const msg =
+        err instanceof ApiError && err.status >= 400 && err.message
+          ? err.message
+          : `Unable to submit online right now. Please email ${siteConfig.contact.email} directly.`;
+      setSubmitError(msg);
+      addToast({ type: 'error', message: msg });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -220,12 +253,18 @@ export const ContactPage: React.FC = () => {
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal text-obsidian tracking-tight">
                   Message Sent Successfully
                 </h3>
+                {ticketNumber && (
+                  <p className="text-xs font-mono font-bold text-gold uppercase tracking-wider">
+                    Reference: {ticketNumber}
+                  </p>
+                )}
                 <p className="text-xs sm:text-sm text-graphite/70 max-w-md mx-auto leading-relaxed font-sans">
                   Thank you for getting in touch, <strong className="text-obsidian">{formData.name}</strong>. A support concierge has received your message regarding &ldquo;{formData.subject}&rdquo; and will respond shortly to <strong className="text-obsidian">{formData.email}</strong>.
                 </p>
                 <button
                   onClick={() => {
                     setIsSubmitted(false);
+                    setTicketNumber(null);
                     setFormData({
                       name: '',
                       email: '',
@@ -329,6 +368,15 @@ export const ContactPage: React.FC = () => {
                     <p className="text-[10px] text-red-600 font-medium">{errors.message}</p>
                   )}
                 </div>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                  >
+                    {submitError}
+                  </div>
+                )}
 
                 <div className="pt-2">
                   <button

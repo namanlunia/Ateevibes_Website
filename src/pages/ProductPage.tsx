@@ -43,6 +43,8 @@ import { ReviewModal } from '../components/product/ReviewModal';
 import { StickyMobileBar } from '../components/product/StickyMobileBar';
 import { NotFoundPage } from './NotFoundPage';
 import { siteConfig } from '../config/site';
+import { commerceConfig } from '../config/commerce';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 export const ProductPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -74,6 +76,16 @@ export const ProductPage: React.FC = () => {
   const [notifyModalOpen, setNotifyModalOpen] = useState(false);
   const [notifyEmail, setNotifyEmail] = useState('');
   const [notifySuccess, setNotifySuccess] = useState(false);
+  const notifyModalRef = useFocusTrap<HTMLDivElement>(notifyModalOpen);
+
+  useEffect(() => {
+    if (!notifyModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotifyModalOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [notifyModalOpen]);
   const [isMobileBarVisible, setIsMobileBarVisible] = useState(false);
 
   // Recommendations
@@ -270,15 +282,10 @@ export const ProductPage: React.FC = () => {
     e.preventDefault();
     if (!notifyEmail.trim()) return;
     setNotifySuccess(true);
-    setTimeout(() => {
-      setNotifyModalOpen(false);
-      setNotifySuccess(false);
-      setNotifyEmail('');
-      addToast({
-        type: 'success',
-        message: `You're on the list! We'll notify ${notifyEmail} once drops arrive.`,
-      });
-    }, 1200);
+    addToast({
+      type: 'info',
+      message: `Drop alert subscriptions are opening soon — check back for updates on ${product?.name || 'this drop'}.`,
+    });
   };
 
   // Product reviews (genuine customer feedback only)
@@ -746,10 +753,10 @@ export const ProductPage: React.FC = () => {
                   <div className="mt-2 space-y-2.5 text-xs text-ink-600">
                     <div className="space-y-1">
                       <p className="font-semibold text-obsidian">Shipping Information:</p>
-                      <p>• Free standard delivery on all orders over ₹1,499 (otherwise flat ₹79).</p>
+                      <p>• Free standard delivery on all orders over {formatPrice(commerceConfig.FREE_SHIPPING_THRESHOLD)} (otherwise flat {formatPrice(commerceConfig.SHIPPING_FLAT)}).</p>
                       <p>• Dispatched within 24 to 48 hours directly from the Ateevibes Mumbai hub.</p>
-                      <p>• Estimated delivery time: 3 to 5 business days via Express Air courier networks.</p>
-                      <p>• Cash on Delivery (COD) available across 25,000+ PIN codes with flat ₹49 fee.</p>
+                      <p>• Estimated delivery time: {commerceConfig.DELIVERY_ESTIMATE_DAYS} via Express Air courier networks.</p>
+                      <p>• Cash on Delivery (COD) available across 25,000+ PIN codes with flat {formatPrice(commerceConfig.COD_FEE)} fee.</p>
                     </div>
                     <div className="space-y-1.5 pt-2 border-t border-sandstone/60">
                       <p className="font-semibold text-obsidian">Returns & Exchanges Policy:</p>
@@ -940,8 +947,10 @@ export const ProductPage: React.FC = () => {
         <AnimatePresence>
           {notifyModalOpen && (
             <div
+              ref={notifyModalRef}
               role="dialog"
               aria-modal="true"
+              aria-label="Be the First to Know"
               className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6"
             >
               <motion.div
@@ -960,6 +969,8 @@ export const ProductPage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-xl font-bold text-ink-900">Be the First to Know</h3>
                   <button
+                    type="button"
+                    aria-label="Close drop alert dialog"
                     onClick={() => setNotifyModalOpen(false)}
                     className="p-1 rounded-full text-ink-600 hover:text-ink-900"
                   >
@@ -973,7 +984,7 @@ export const ProductPage: React.FC = () => {
                 {notifySuccess ? (
                   <div className="p-3 rounded-2xl bg-brand-green/40 border border-brand-green flex items-center gap-2 text-xs text-ink-900 font-bold">
                     <CheckCircle2 className="w-4 h-4 text-accent-700" />
-                    <span>Notification registered!</span>
+                    <span>Drop alert subscriptions are opening soon — check back for launch dates.</span>
                   </div>
                 ) : (
                   <form onSubmit={handleNotifySubmit} className="pt-1">

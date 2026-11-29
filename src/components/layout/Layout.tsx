@@ -95,19 +95,22 @@ export const Layout: React.FC = () => {
 
   // Restore scroll position on POP (back/forward) — PUSH/REPLACE handled in onExitComplete
   useEffect(() => {
-    if (navigationType === 'POP') {
-      try {
-        const scrollMap = JSON.parse(sessionStorage.getItem('ateevibes_scroll_map') || '{}');
-        const savedY = scrollMap[location.key || location.pathname];
-        if (typeof savedY === 'number') {
-          setTimeout(() => {
-            window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
-          }, 60);
-        }
-      } catch {
-        // fallback
+    if (navigationType !== 'POP') return;
+    let restoreTimer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const scrollMap = JSON.parse(sessionStorage.getItem('ateevibes_scroll_map') || '{}');
+      const savedY = scrollMap[location.key || location.pathname];
+      if (typeof savedY === 'number') {
+        restoreTimer = setTimeout(() => {
+          window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
+        }, 60);
       }
+    } catch {
+      // fallback
     }
+    return () => {
+      if (restoreTimer) clearTimeout(restoreTimer);
+    };
   }, [location.pathname, location.key, navigationType]);
 
   // Lenis smooth scroll initialization (respecting reduced motion)
