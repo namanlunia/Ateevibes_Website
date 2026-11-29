@@ -5,10 +5,18 @@ import { Eye, EyeOff, Lock, Mail, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
 
+export function sanitizeReturnUrl(raw: string | null | undefined): string {
+  const trimmed = raw?.trim() || '';
+  if (!trimmed || !trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return '/account';
+  }
+  return trimmed;
+}
+
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const returnUrl = searchParams.get('returnUrl') || '/account';
+  const returnUrl = sanitizeReturnUrl(searchParams.get('returnUrl'));
 
   const login = useAuthStore((state) => state.login);
   const addToast = useUIStore((state) => state.addToast);

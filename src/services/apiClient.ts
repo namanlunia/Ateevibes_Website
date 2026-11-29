@@ -6,7 +6,18 @@
 
 import { API_ROUTES } from "../config/contract";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api/v1";
+export function resolveApiBaseUrl(rawUrl: string | undefined, isProd: boolean): string {
+  const trimmed = rawUrl?.trim();
+  if (isProd) {
+    if (!trimmed || !trimmed.startsWith("https://")) {
+      throw new Error("VITE_API_BASE_URL must be configured with an https:// origin in production builds.");
+    }
+    return trimmed.replace(/\/$/, "");
+  }
+  return (trimmed || "http://localhost:3000/api/v1").replace(/\/$/, "");
+}
+
+const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL, import.meta.env.PROD);
 const AUTH_TOKEN_KEY = "atv:v1:auth_token";
 const REFRESH_TOKEN_KEY = "atv:v1:refresh_token";
 

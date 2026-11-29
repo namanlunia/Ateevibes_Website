@@ -28,8 +28,13 @@ function seoEnvPlugin(rawSiteUrl: string, siteLastmod: string | undefined, outDi
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  if (mode === 'production' && !env.VITE_SITE_URL) {
-    throw new Error('VITE_SITE_URL must be set for production builds (see .env.example).')
+  if (mode === 'production') {
+    if (!env.VITE_SITE_URL) {
+      throw new Error('VITE_SITE_URL must be set for production builds (see .env.example).')
+    }
+    if (!env.VITE_API_BASE_URL || !env.VITE_API_BASE_URL.trim().startsWith('https://')) {
+      throw new Error('VITE_API_BASE_URL must be set to an https:// URL for production builds (see .env.example).')
+    }
   }
   const outDirName = 'dist'
   return {

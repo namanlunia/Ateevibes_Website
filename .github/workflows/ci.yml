@@ -6,9 +6,17 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+
+env:
+  VITE_SITE_URL: https://ateevibes.com
+  VITE_API_BASE_URL: https://api.example.invalid
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,13 +31,16 @@ jobs:
         run: npm ci
 
       - name: TypeScript Typecheck
-        run: npx tsc --noEmit
+        run: npx tsc -b --noEmit
 
       - name: Lint (Oxlint)
         run: npm run lint
 
       - name: Dead Code Analysis (Knip)
         run: npm run deadcode
+
+      - name: Dependency Vulnerability Audit (advisory)
+        run: npm audit --audit-level=high || true
 
       - name: Run Automated Tests
         run: npm run test
