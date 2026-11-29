@@ -17,11 +17,17 @@ export const ROBOTS_DISALLOW_PATHS = [
   '/order-confirmation',
 ];
 
-// Kids currently has no buyable SKUs in src/data/products.ts; keep excluded until products ship.
+// Explicitly exclude categories that currently have zero buyable products (e.g. "kids" in src/data/categories.ts).
 export const EMPTY_CATEGORY_SLUGS = new Set(['kids']);
 
-// Client/server redirect routes must not be advertised as canonical sitemap URLs.
+// Client/server redirect routes and non-indexable private routes must stay excluded from the sitemap.
 export const REDIRECT_ONLY_PATHS = new Set(['/collections/full-sleeve']);
+export const EXCLUDED_SITEMAP_PREFIXES = [
+  ...ROBOTS_DISALLOW_PATHS,
+  '/login',
+  '/signup',
+  '/search',
+];
 
 export function normalizeSiteUrl(rawUrl) {
   const candidate = (rawUrl || DEFAULT_SITE_URL).trim();
