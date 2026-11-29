@@ -1,6 +1,8 @@
 export declare const DEFAULT_SITE_URL: string;
 export declare const ROBOTS_DISALLOW_PATHS: string[];
 export declare const EMPTY_CATEGORY_SLUGS: Set<string>;
+export declare const NON_INDEXABLE_PRODUCT_SLUGS: Set<string>;
+export declare const NON_INDEXABLE_SUBCATEGORY_SLUGS: Set<string>;
 export declare const REDIRECT_ONLY_PATHS: Set<string>;
 export declare const EXCLUDED_SITEMAP_PREFIXES: string[];
 

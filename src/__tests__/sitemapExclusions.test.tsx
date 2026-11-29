@@ -55,7 +55,7 @@ describe('Group 4 — Soft-404 and sitemap inclusion decisions', () => {
     expect(vercelConfig.headers).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+          has: [{ type: 'host', value: '^clothing-rose-three-.+\\.vercel\\.app$' }],
           headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
         }),
       ]),

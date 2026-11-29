@@ -34,7 +34,11 @@ describe('Group 1 — Canonical env-aware static SEO files', () => {
     const productSlugs = extractProductSlugs(ROOT);
     expect(productSlugs).toHaveLength(16);
     for (const slug of productSlugs) {
-      expect(sitemap).toContain(`${expectedOrigin}/product/${slug}`);
+      if (slug === 'waffle-polo') {
+        expect(sitemap).not.toContain(`${expectedOrigin}/product/${slug}`);
+      } else {
+        expect(sitemap).toContain(`${expectedOrigin}/product/${slug}`);
+      }
     }
   });
 
@@ -44,7 +48,8 @@ describe('Group 1 — Canonical env-aware static SEO files', () => {
 
     expect(robots).toContain('Sitemap: https://ateevibes.com/sitemap.xml');
     expect(sitemap).toContain('<lastmod>');
-    expect(sitemap).toContain('https://ateevibes.com/product/waffle-polo');
+    expect(sitemap).not.toContain('https://ateevibes.com/product/waffle-polo');
+    expect(sitemap).not.toContain('https://ateevibes.com/shop/polo-collar/waffle-polo');
     expect(extractProductSlugs(ROOT)).toHaveLength(16);
   });
 
@@ -63,5 +68,63 @@ describe('Group 1 — Canonical env-aware static SEO files', () => {
     const descMatch = html.match(/<meta name="description" content="([^"]+)"/);
     expect(descMatch).not.toBeNull();
     expect(descMatch![1].length).toBeLessThanOrEqual(160);
+  });
+
+  it('rewrites only known SPA routes and serves a noindex 404 page for unknown routes', () => {
+    const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+    const rewriteSources = vercelConfig.rewrites.map((rewrite: { source: string }) => rewrite.source);
+
+    expect(rewriteSources).not.toContain('/(.*)');
+    for (const source of [
+      '/shop',
+      '/shop/:path*',
+      '/collections/:path*',
+      '/product/:path*',
+      '/search',
+      '/cart',
+      '/checkout',
+      '/order-confirmation/:path*',
+      '/wishlist',
+      '/track-order',
+      '/login',
+      '/signup',
+      '/account',
+      '/account/:path*',
+      '/about',
+      '/contact',
+      '/faq',
+      '/shipping-returns',
+      '/size-guide',
+      '/privacy',
+      '/terms',
+    ]) {
+      expect(rewriteSources).toContain(source);
+    }
+
+    expect(vercelConfig.redirects).toContainEqual({
+      source: '/collections/full-sleeve',
+      destination: '/shop',
+      permanent: true,
+    });
+
+    const notFoundHtml = fs.readFileSync(path.join(ROOT, 'public/404.html'), 'utf8');
+    expect(notFoundHtml).toContain('name="robots" content="noindex,nofollow"');
+    expect(notFoundHtml).toContain('<title>Page not found | Ateevibes</title>');
+    expect(notFoundHtml).toContain('href="/shop"');
+  });
+
+  it('noindexes Vercel preview hosts but not the documented production host', () => {
+    const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+    const noindexHeader = vercelConfig.headers.find(
+      (header: { headers: { key: string }[] }) =>
+        header.headers.some((h) => h.key === 'X-Robots-Tag'),
+    );
+
+    expect(noindexHeader).toBeDefined();
+    const hostPattern = new RegExp(noindexHeader.has[0].value);
+    expect(noindexHeader.headers[0].value).toBe('noindex, nofollow');
+    expect(hostPattern.test('clothing-rose-three-git-feature.vercel.app')).toBe(true);
+    expect(hostPattern.test('clothing-rose-three-abc123.vercel.app')).toBe(true);
+    expect(hostPattern.test('clothing-rose-three.vercel.app')).toBe(false);
   });
 });

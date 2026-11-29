@@ -20,6 +20,10 @@ export const ROBOTS_DISALLOW_PATHS = [
 // Explicitly exclude categories that currently have zero buyable products (e.g. "kids" in src/data/categories.ts).
 export const EMPTY_CATEGORY_SLUGS = new Set(['kids']);
 
+// Coming-soon products with no buyable stock must not be advertised in the sitemap.
+export const NON_INDEXABLE_PRODUCT_SLUGS = new Set(['waffle-polo']);
+export const NON_INDEXABLE_SUBCATEGORY_SLUGS = new Set(['waffle-polo']);
+
 // Client/server redirect routes and non-indexable private routes must stay excluded from the sitemap.
 export const REDIRECT_ONLY_PATHS = new Set(['/collections/full-sleeve']);
 export const EXCLUDED_SITEMAP_PREFIXES = [
@@ -105,6 +109,9 @@ export function getSitemapEntries(rootDir = ROOT_DIR) {
     }
     entries.push({ path: `/shop/${cat.slug}`, priority: '0.7', changefreq: 'weekly' });
     for (const sub of cat.subSlugs) {
+      if (NON_INDEXABLE_SUBCATEGORY_SLUGS.has(sub)) {
+        continue;
+      }
       entries.push({ path: `/shop/${cat.slug}/${sub}`, priority: '0.7', changefreq: 'weekly' });
     }
   }
@@ -121,10 +128,15 @@ export function getSitemapEntries(rootDir = ROOT_DIR) {
   }
 
   for (const productSlug of productSlugs) {
+    if (NON_INDEXABLE_PRODUCT_SLUGS.has(productSlug)) {
+      continue;
+    }
     entries.push({ path: `/product/${productSlug}`, priority: '0.8', changefreq: 'weekly' });
   }
 
-  return entries;
+  return entries.filter(
+    (entry) => !EXCLUDED_SITEMAP_PREFIXES.some((prefix) => entry.path.startsWith(prefix)),
+  );
 }
 
 export function buildRobotsTxt(siteUrl = DEFAULT_SITE_URL) {
