@@ -156,9 +156,10 @@ Before production launch:
 
 ## 6. Production Integration Guide
 
-### Backend Connection (`VITE_API_BASE_URL`)
+### Backend Connection & Canonical URL (`VITE_API_BASE_URL`, `VITE_SITE_URL`)
 The storefront communicates with the [Ateevibes Backend](https://github.com/namanlunia/Ateevibes_Website_backend) (NestJS 10 API) via `src/services/apiClient.ts`:
-- Environment variable: `VITE_API_BASE_URL` (default: `http://localhost:3000/api/v1`).
+- `VITE_SITE_URL`: Canonical public storefront origin used for HTML meta tags, canonical links, JSON-LD, `robots.txt`, and `sitemap.xml` (default: `https://ateevibes.com`, without trailing slash). Regenerate static SEO files with `npm run generate:seo`.
+- `VITE_API_BASE_URL`: Backend API base URL (default: `http://localhost:3000/api/v1`).
 - Auth tokens are stored in `atv:v1:auth_token` and `atv:v1:refresh_token` with transparent single-flight refresh on 401 via `POST /auth/refresh`.
 - If the backend is unreachable (status 0), the storefront falls back to offline catalog browsing with a visible notice, while checkout placement is safely halted to prevent phantom orders.
 

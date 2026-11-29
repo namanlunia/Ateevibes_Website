@@ -5,6 +5,8 @@ export interface SocialLink {
   ariaLabel: string;
 }
 
+const normalizedSiteUrl = (import.meta.env.VITE_SITE_URL || 'https://ateevibes.com').replace(/\/+$/, '');
+
 // Contact details: email, phone & WhatsApp are confirmed and published. Address, legal entity and GSTIN remain placeholders until verified (tracked in /TODO.md).
 export const siteConfig = {
   name: 'Ateevibes',
@@ -14,7 +16,7 @@ export const siteConfig = {
     'Style. Comfort. Quality.',
   ],
   description: "Ateevibes - Feel the Vibes. India's premium men's T-shirt brand bringing contemporary fits, unmatched comfort, and vibrant styles.",
-  url: import.meta.env.VITE_SITE_URL || 'https://ateevibes.com',
+  url: normalizedSiteUrl,
   ogImage: '/brand/og-image.png',
   contact: {
     email: 'ateevibes@gmail.com',

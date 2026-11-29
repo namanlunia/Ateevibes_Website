@@ -1,5 +1,27 @@
 {
+  "redirects": [
+    {
+      "source": "/collections/full-sleeve",
+      "destination": "/shop",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/products/(.*)",
       "headers": [
