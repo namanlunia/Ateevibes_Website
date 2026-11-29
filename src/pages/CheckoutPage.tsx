@@ -46,13 +46,10 @@ const CHECKOUT_SESSION_KEY = 'atv:v1:checkout_form';
 const FAILED_SIMULATION_CARD = '4000 0000 0000 0002';
 
 export function resolvePaymentOutcome(
-  payRes: { isSimulation?: boolean; gatewayOrderId?: string; id?: string } | null | undefined,
+  _payRes: { isSimulation?: boolean; gatewayOrderId?: string; id?: string } | null | undefined,
   verifyRes: { paymentStatus?: string; success?: boolean } | null | undefined
 ): 'paid' | 'pending' {
   if (verifyRes?.paymentStatus === 'paid' || verifyRes?.success === true) {
-    return 'paid';
-  }
-  if (payRes?.isSimulation === true) {
     return 'paid';
   }
   return 'pending';
@@ -288,9 +285,15 @@ export const CheckoutPage: React.FC = () => {
           orderId: serverOrder.id,
         });
 
-        if (payRes?.isSimulation === true || !payRes?.gatewayOrderId) {
+        if (payRes?.isSimulation === true) {
+          if (!import.meta.env.DEV) {
+            throw new Error('Payment simulation mode is disabled in production.');
+          }
           await new Promise((r) => setTimeout(r, 1200));
-          const gatewayOrderId = payRes?.gatewayOrderId || payRes?.id || `sim_${Date.now()}`;
+          const gatewayOrderId = payRes?.gatewayOrderId || payRes?.id;
+          if (!gatewayOrderId) {
+            throw new Error('Payment gateway order identifier was missing.');
+          }
           const verifyRes = await api.post<any>(API_ROUTES.payments.verify, {
             orderId: serverOrder.id,
             razorpayOrderId: gatewayOrderId,
@@ -298,8 +301,10 @@ export const CheckoutPage: React.FC = () => {
             razorpaySignature: 'demo_verified',
           });
           serverOrder.paymentStatus = resolvePaymentOutcome(payRes, verifyRes);
-        } else {
+        } else if (payRes?.gatewayOrderId) {
           await new Promise((r) => setTimeout(r, 1000));
+        } else {
+          throw new Error('Payment gateway could not be initialized. Please retry.');
         }
 
         if (serverOrder.paymentStatus !== 'paid') {

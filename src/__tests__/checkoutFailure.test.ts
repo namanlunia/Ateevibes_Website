@@ -18,12 +18,12 @@ describe('Checkout payment outcome resolution', () => {
     expect(outcome).toBe('paid');
   });
 
-  it('resolves to paid when payRes indicates simulation mode', () => {
+  it('does NOT resolve to paid from payRes simulation flag alone without server verification', () => {
     const outcome = resolvePaymentOutcome(
       { isSimulation: true },
       null
     );
-    expect(outcome).toBe('paid');
+    expect(outcome).toBe('pending');
   });
 
   it('resolves to pending when verifyRes is absent or failed without simulation', () => {
