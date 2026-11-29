@@ -204,10 +204,10 @@ export function generateFaqJsonLd(faqs: { question: string; answer: string }[]) 
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
-      name: f.question,
+      name: f.question.replace(/<[^>]*>/g, '').trim(),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: f.answer,
+        text: f.answer.replace(/<[^>]*>/g, '').trim(),
       },
     })),
   };

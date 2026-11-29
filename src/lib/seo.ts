@@ -36,11 +36,29 @@ export function resolveSocialImage(imagePath?: string | null): string {
 }
 
 export function generateProductJsonLd(product: Product) {
+  const uniqueImages = Array.from(
+    new Set(
+      product.variants
+        .flatMap((variant) => variant.images || [])
+        .filter((img) => Boolean(img) && !/\.svg(?:$|\?)/i.test(img))
+        .map((img) => resolveSocialImage(img)),
+    ),
+  );
+
+  const imageField =
+    uniqueImages.length > 1
+      ? uniqueImages
+      : uniqueImages.length === 1
+      ? uniqueImages[0]
+      : resolveSocialImage(null);
+
+  const shouldExposePrice = product.priceConfirmed !== false && product.status !== 'coming-soon';
+
   return {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: product.name,
-    image: product.variants[0]?.images[0] ? `${siteConfig.url}${product.variants[0].images[0]}` : undefined,
+    image: imageField,
     description: product.description,
     sku: `ATV-${product.pno}`,
     brand: {
@@ -51,8 +69,11 @@ export function generateProductJsonLd(product: Product) {
       '@type': 'Offer',
       url: `${siteConfig.url}/product/${product.slug}`,
       priceCurrency: 'INR',
-      price: product.mrp,
-      availability: product.status === 'active' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      ...(shouldExposePrice ? { price: product.mrp } : {}),
+      availability:
+        product.status === 'active'
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/PreOrder',
       itemCondition: 'https://schema.org/NewCondition',
     },
   };

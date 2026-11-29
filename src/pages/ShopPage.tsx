@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useSearchParams, Navigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Seo } from '../components/seo/Seo';
+import { generateBreadcrumbJsonLd } from '../lib/seo';
 import {
   SlidersHorizontal,
   LayoutGrid,
@@ -111,6 +112,22 @@ export const ShopPage: React.FC = () => {
     ? `/shop/${currentCategory.slug}`
     : '/shop';
 
+  const breadcrumbItems = isSearchView
+    ? []
+    : [
+        { name: 'Home', url: '/' },
+        { name: 'Shop', url: '/shop' },
+        ...(currentCollection
+          ? [{ name: currentCollection.name, url: `/collections/${currentCollection.slug}` }]
+          : []),
+        ...(currentCategory
+          ? [{ name: currentCategory.name, url: `/shop/${currentCategory.slug}` }]
+          : []),
+        ...(currentCategory && currentSub
+          ? [{ name: currentSub.name, url: `/shop/${currentCategory.slug}/${currentSub.slug}` }]
+          : []),
+      ];
+
   return (
     <>
       <Seo
@@ -119,7 +136,13 @@ export const ShopPage: React.FC = () => {
         path={canonicalPath}
         image={currentCategory?.image}
         noindex={isSearchView}
-      />
+      >
+        {breadcrumbItems.length > 0 && (
+          <script type="application/ld+json">
+            {JSON.stringify(generateBreadcrumbJsonLd(breadcrumbItems))}
+          </script>
+        )}
+      </Seo>
 
       <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Breadcrumb */}

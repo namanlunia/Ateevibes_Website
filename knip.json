@@ -2,8 +2,6 @@
   "$schema": "https://unpkg.com/knip@5/overview/configuration-schema.json",
   "entry": [
     "index.html",
-    // SEO structured data code protected by specification
-    "src/lib/seo.ts",
     "src/__tests__/**/*.{ts,tsx}",
     "scripts/**/*.{mjs,ts,tsx}"
   ],

@@ -1,6 +1,8 @@
 import React, { useEffect, useState, Suspense } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Lenis from 'lenis';
+import { generateOrganizationJsonLd } from '../../lib/seo';
 import { AnnouncementBar } from './AnnouncementBar';
 import { Navbar } from './Navbar';
 import { BackToTop } from './BackToTop';
@@ -143,6 +145,11 @@ export const Layout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink-900 selection:bg-brand-green selection:text-ink-900 relative">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(generateOrganizationJsonLd())}
+        </script>
+      </Helmet>
       {/* Skip to Content for Accessibility */}
       <a
         href="#main-content"
